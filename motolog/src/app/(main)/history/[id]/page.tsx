@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Pencil, Plus } from "lucide-react";
@@ -10,7 +10,9 @@ import { BackButton } from "@/components/ui/BackButton";
 import { ServiceTimeline } from "@/features/service-logs/ServiceTimeline";
 import { QuickServiceModal } from "@/features/service-logs/QuickServiceModal";
 
-export default function HistoryPage() {
+export const dynamic = "force-dynamic";
+
+function HistoryPageContent() {
   const params = useParams<{ id: string }>();
   const componentId = params.id;
   const supabase = useMemo(() => createClient(), []);
@@ -33,19 +35,25 @@ export default function HistoryPage() {
         .eq("id", componentId)
         .single();
 
-      if (compErr || !compData) throw compErr ?? new Error("Komponen tidak ditemukan");
+      if (compErr || !compData)
+        throw compErr ?? new Error("Komponen tidak ditemukan");
       const activeComp = compData as ComponentItem;
       setComponent(activeComp);
 
-      const [{ data: vehData }, { data: logRows, error: logErr }] = await Promise.all([
-        supabase.from("vehicles").select("*").eq("id", activeComp.vehicle_id).single(),
-        supabase
-          .from("service_logs")
-          .select("*")
-          .eq("component_id", activeComp.id)
-          .order("date", { ascending: false })
-          .order("created_at", { ascending: false }),
-      ]);
+      const [{ data: vehData }, { data: logRows, error: logErr }] =
+        await Promise.all([
+          supabase
+            .from("vehicles")
+            .select("*")
+            .eq("id", activeComp.vehicle_id)
+            .single(),
+          supabase
+            .from("service_logs")
+            .select("*")
+            .eq("component_id", activeComp.id)
+            .order("date", { ascending: false })
+            .order("created_at", { ascending: false }),
+        ]);
 
       if (logErr) throw logErr;
       setVehicle((vehData as Vehicle) ?? null);
@@ -129,7 +137,7 @@ export default function HistoryPage() {
     return (
       <div className="space-y-4">
         <BackButton href="/" label="Kembali ke Home" />
-        <div className="motolog-card p-6 text-sm text-zinc-400">
+        <div className="motolog-card p-6 text-sm text-[#86a89b]">
           {errorMsg ?? "Komponen tidak ditemukan."}
         </div>
       </div>
@@ -144,7 +152,7 @@ export default function HistoryPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/manage"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900 px-3 text-xs font-medium text-zinc-200 transition hover:border-[#00ff88]/50 hover:text-[#00ff88]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition hover:border-[#34d399]/50 hover:text-[#34d399]"
           >
             <Pencil className="h-3.5 w-3.5" />
             <span>Edit Komponen</span>
@@ -153,7 +161,7 @@ export default function HistoryPage() {
           <button
             type="button"
             onClick={() => setShowAddLog(true)}
-            className="motolog-glow inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#00ff88] px-3.5 text-xs font-bold text-[#050505] transition hover:bg-[#10b981]"
+            className="motolog-glow inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#34d399] px-3.5 text-xs font-bold text-[#0b1512] transition hover:bg-[#10b981]"
           >
             <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
             <span>Catat Servis</span>
@@ -162,17 +170,17 @@ export default function HistoryPage() {
       </div>
 
       {errorMsg && (
-        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300">
+        <div className="rounded-2xl border border-[#f87171]/30 bg-[#f87171]/10 px-4 py-3 text-xs text-[#fca5a5]">
           {errorMsg}
         </div>
       )}
 
       <section className="motolog-card p-5 sm:p-6">
-        <p className="text-xs font-medium uppercase tracking-wider text-[#00ff88]">
+        <p className="text-xs font-medium uppercase tracking-wider text-[#34d399]">
           Riwayat Servis
         </p>
         <h1 className="mt-1 text-xl font-bold text-white">{component.name}</h1>
-        <p className="motolog-mono mt-1.5 text-xs text-zinc-400">
+        <p className="motolog-mono mt-1.5 text-xs text-[#86a89b]">
           {component.interval_km
             ? `Interval ${component.interval_km.toLocaleString("id-ID")} km`
             : "Tanpa interval KM"}
@@ -182,7 +190,7 @@ export default function HistoryPage() {
             : "Tanpa interval hari"}
         </p>
         {component.note && (
-          <p className="mt-2 text-xs text-zinc-500">{component.note}</p>
+          <p className="mt-2 text-xs text-[#86a89b]/80">{component.note}</p>
         )}
       </section>
 
@@ -198,5 +206,20 @@ export default function HistoryPage() {
         />
       )}
     </div>
+  );
+}
+
+export default function HistoryPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="space-y-4">
+          <div className="motolog-card h-24 animate-pulse" />
+          <div className="motolog-card h-56 animate-pulse" />
+        </div>
+      }
+    >
+      <HistoryPageContent />
+    </Suspense>
   );
 }
