@@ -13,6 +13,8 @@ import {
   ComponentFormPayload,
 } from "@/features/components-crud/ComponentForm";
 
+export const dynamic = "force-dynamic";
+
 export default function ManagePage() {
   const supabase = useMemo(() => createClient(), []);
 
@@ -27,9 +29,10 @@ export default function ManagePage() {
   const [deleteTarget, setDeleteTarget] = useState<ComponentItem | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(
-    null
-  );
+  const [feedback, setFeedback] = useState<{
+    type: "ok" | "err";
+    text: string;
+  } | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -120,7 +123,9 @@ export default function ManagePage() {
         if (error) throw error;
 
         setComponents((prev) =>
-          prev.map((item) => (item.id === editingItem.id ? (data as ComponentItem) : item))
+          prev.map((item) =>
+            item.id === editingItem.id ? (data as ComponentItem) : item
+          )
         );
         setEditingItem(null);
         setFeedback({ type: "ok", text: "Komponen berhasil diperbarui." });
@@ -158,10 +163,15 @@ export default function ManagePage() {
         .eq("id", deleteTarget.id);
       if (error) throw error;
 
-      setComponents((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      setComponents((prev) =>
+        prev.filter((item) => item.id !== deleteTarget.id)
+      );
       if (editingItem?.id === deleteTarget.id) setEditingItem(null);
       setDeleteTarget(null);
-      setFeedback({ type: "ok", text: "Komponen berhasil dihapus (soft delete)." });
+      setFeedback({
+        type: "ok",
+        text: "Komponen berhasil dihapus (soft delete).",
+      });
     } catch {
       setFeedback({ type: "err", text: "Gagal menghapus komponen." });
     } finally {
@@ -173,11 +183,12 @@ export default function ManagePage() {
     setExporting(true);
     setFeedback(null);
     try {
-      const [{ data: vRows }, { data: cRows }, { data: lRows }] = await Promise.all([
-        supabase.from("vehicles").select("*"),
-        supabase.from("components").select("*"),
-        supabase.from("service_logs").select("*"),
-      ]);
+      const [{ data: vRows }, { data: cRows }, { data: lRows }] =
+        await Promise.all([
+          supabase.from("vehicles").select("*"),
+          supabase.from("components").select("*"),
+          supabase.from("service_logs").select("*"),
+        ]);
 
       downloadJsonBackup({
         vehicles: (vRows as Vehicle[]) ?? [],
@@ -210,7 +221,7 @@ export default function ManagePage() {
           type="button"
           onClick={handleExportJson}
           disabled={exporting}
-          className="inline-flex h-9 items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 text-xs font-semibold text-[#00ff88] transition hover:bg-[#00ff88]/20 disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#34d399]/30 bg-[#34d399]/10 px-3.5 text-xs font-semibold text-[#34d399] transition hover:bg-[#34d399]/20 disabled:opacity-50"
         >
           <Download className="h-3.5 w-3.5" />
           <span>{exporting ? "Menyiapkan..." : "Export JSON"}</span>
@@ -219,10 +230,10 @@ export default function ManagePage() {
 
       {feedback && (
         <div
-          className={`rounded-xl border px-4 py-3 text-xs ${
+          className={`rounded-2xl border px-4 py-3 text-xs ${
             feedback.type === "ok"
-              ? "border-[#00ff88]/30 bg-[#00ff88]/10 text-[#00ff88]"
-              : "border-red-500/30 bg-red-500/10 text-red-300"
+              ? "border-[#34d399]/30 bg-[#34d399]/10 text-[#6ee7b7]"
+              : "border-[#f87171]/30 bg-[#f87171]/10 text-[#fca5a5]"
           }`}
         >
           {feedback.text}
@@ -252,22 +263,28 @@ export default function ManagePage() {
             </h2>
 
             {components.length === 0 ? (
-              <p className="mt-3 text-xs text-zinc-500">
+              <p className="mt-3 text-xs text-[#86a89b]">
                 Belum ada komponen. Tambahkan menggunakan form di atas.
               </p>
             ) : (
-              <ul className="mt-4 divide-y divide-emerald-500/10">
+              <ul className="mt-4 divide-y divide-white/[0.08]">
                 {components.map((item) => (
                   <li
                     key={item.id}
                     className="flex flex-wrap items-center justify-between gap-3 py-3"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-white">{item.name}</p>
-                      <p className="motolog-mono mt-0.5 text-xs text-zinc-400">
-                        {item.interval_km ? `Tiap ${item.interval_km.toLocaleString("id-ID")} km` : "Tanpa interval KM"}
+                      <p className="text-sm font-semibold text-white">
+                        {item.name}
+                      </p>
+                      <p className="motolog-mono mt-0.5 text-xs text-[#86a89b]">
+                        {item.interval_km
+                          ? `Tiap ${item.interval_km.toLocaleString("id-ID")} km`
+                          : "Tanpa interval KM"}
                         {" · "}
-                        {item.interval_days ? `Tiap ${item.interval_days} hari` : "Tanpa interval hari"}
+                        {item.interval_days
+                          ? `Tiap ${item.interval_days} hari`
+                          : "Tanpa interval hari"}
                       </p>
                     </div>
 
@@ -278,7 +295,7 @@ export default function ManagePage() {
                           setEditingItem(item);
                           window.scrollTo({ top: 180, behavior: "smooth" });
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#00ff88]/50 hover:text-[#00ff88]"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0b1512] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#34d399]/50 hover:text-[#34d399]"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         <span>Edit</span>
@@ -287,7 +304,7 @@ export default function ManagePage() {
                       <button
                         type="button"
                         onClick={() => setDeleteTarget(item)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-300 transition hover:bg-red-500/20"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#fca5a5] transition hover:bg-[#f87171]/20"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>Hapus</span>
