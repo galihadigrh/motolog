@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Wrench, Info } from "lucide-react";
@@ -10,7 +11,7 @@ const navItems = [
   { href: "/about", label: "About", icon: Info },
 ];
 
-export function MobileBottomNav() {
+function MobileBottomNavContent() {
   const pathname = usePathname();
 
   return (
@@ -35,5 +36,13 @@ export function MobileBottomNav() {
         })}
       </div>
     </nav>
+  );
+}
+
+export function MobileBottomNav() {
+  return (
+    <Suspense fallback={null}>
+      <MobileBottomNavContent />
+    </Suspense>
   );
 }

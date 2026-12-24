@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PageContainer } from "./PageContainer";
@@ -11,7 +12,7 @@ const navItems = [
   { href: "/about", label: "About MotoLog" },
 ];
 
-export function DesktopNavbar() {
+function DesktopNavbarContent() {
   const pathname = usePathname();
 
   return (
@@ -49,5 +50,13 @@ export function DesktopNavbar() {
         </nav>
       </PageContainer>
     </header>
+  );
+}
+
+export function DesktopNavbar() {
+  return (
+    <Suspense fallback={null}>
+      <DesktopNavbarContent />
+    </Suspense>
   );
 }
