@@ -10,8 +10,6 @@ import { BackButton } from "@/components/ui/BackButton";
 import { ServiceTimeline } from "@/features/service-logs/ServiceTimeline";
 import { QuickServiceModal } from "@/features/service-logs/QuickServiceModal";
 
-export const dynamic = "force-dynamic";
-
 function HistoryPageContent() {
   const params = useParams<{ id: string }>();
   const componentId = params.id;

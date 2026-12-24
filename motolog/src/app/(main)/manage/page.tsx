@@ -13,8 +13,6 @@ import {
   ComponentFormPayload,
 } from "@/features/components-crud/ComponentForm";
 
-export const dynamic = "force-dynamic";
-
 export default function ManagePage() {
   const supabase = useMemo(() => createClient(), []);
 
@@ -156,7 +154,6 @@ export default function ManagePage() {
     setFeedback(null);
 
     try {
-      // Soft delete: isi deleted_at agar service_logs tetap tersimpan
       const { error } = await supabase
         .from("components")
         .update({ deleted_at: new Date().toISOString() })
