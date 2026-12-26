@@ -1,21 +1,15 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-});
+import { PwaUpdates } from "@/components/PwaUpdates";
 
 export const metadata: Metadata = {
   title: "MotoLog",
   description: "Catat jadwal ganti oli dan komponen motor secara manual.",
   manifest: "/manifest.json",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#080f1c",
 };
 
 export default function RootLayout({
@@ -24,8 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased selection:bg-[#00ff88]/20 selection:text-[#00ff88]">
+    <html lang="id">
+      <body className="font-sans antialiased selection:bg-[#64dff0]/20 selection:text-[#64dff0]">
+        <PwaUpdates />
         {children}
       </body>
     </html>

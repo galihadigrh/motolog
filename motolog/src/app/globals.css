@@ -1,42 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --bg-start: #0b1512;
-  --bg-end: #10201b;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-elevated: #111e1a;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-accent: rgba(52, 211, 153, 0.35);
-  --accent: #34d399;
-  --accent-hover: #10b981;
-  --warning: #fbbf24;
-  --danger: #f87171;
-  --neon: #34d399; /* alias kompatibilitas untuk kelas lama */
+  color-scheme: dark;
+  --surface: #101d2bed;
+  --border-subtle: #c0e4ff1c;
+  --peacock: #080f1c;
 }
 
-html,
+html {
+  background: #080f1c;
+}
+
 body {
-  min-height: 100%;
-  background: radial-gradient(circle at 18% 0%, #132822 0%, transparent 45%),
-    linear-gradient(160deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  min-height: 100dvh;
+  color: #f1f6ff;
+  background: var(--peacock);
   background-attachment: fixed;
-  color: #f3f4f6;
+  font-family: system-ui, sans-serif;
 }
 
-/* Noise/grain sangat tipis tanpa file gambar eksternal */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.peacock-panel {
+  background:
+    radial-gradient(ellipse at 0 100%, #080f1caa, transparent 80%),
+    linear-gradient(110deg, #083d2e, #106778 52%, #2a1e7a);
+  color: white;
 }
 
-body > * {
-  position: relative;
-  z-index: 1;
+.peacock-panel :is(p, span) {
+  color: #effaff;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #93efff;
+  outline-offset: 3px;
+}
+
+button:enabled { cursor: pointer; }
+h1, h2, h3 { overflow-wrap: anywhere; }
+
+.motolog-morph-in {
+  max-height: 94dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 767px) {
+  input, textarea, select { font-size: 1rem; }
+  main { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 }
 
 .motolog-card {
@@ -53,11 +63,11 @@ body > * {
 }
 
 .motolog-glow {
-  box-shadow: 0 6px 20px rgba(52, 211, 153, 0.18);
+  box-shadow: 0 6px 20px rgba(28, 155, 184, 0.18);
 }
 
 .motolog-mono {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -92,4 +102,11 @@ body > * {
 .motolog-bar-fill {
   transform-origin: left;
   animation: motologBarFill 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
