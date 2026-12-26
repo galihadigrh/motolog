@@ -1,13 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 export function GoogleAuthButton() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const loginInProgress = useRef(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") !== "auth") return;
+
+    const reason = params.get("reason");
+    const callbackMessages: Record<string, string> = {
+      provider: "Google membatalkan proses masuk. Coba lagi.",
+      missing_code: "Google tidak mengirim kode masuk. Coba mulai lagi.",
+      exchange: "Login Google berhasil, tetapi sesi MotoLog belum tersimpan. Coba lagi.",
+      session: "Sesi belum bisa dibaca MotoLog. Coba login lagi.",
+    };
+    setError(
+      callbackMessages[reason ?? ""] ??
+        "Login Google belum selesai. Coba lagi."
+    );
+  }, []);
 
   const handleGoogleLogin = async () => {
+    if (loginInProgress.current) return;
+    loginInProgress.current = true;
     setLoading(true);
     setError(null);
     try {
@@ -18,10 +38,14 @@ export function GoogleAuthButton() {
           redirectTo: `${window.location.origin}/auth/callback`,
         },
       });
-      if (authError) setError("Gagal menghubungkan ke Google. Coba lagi.");
+      if (authError) {
+        setError("Gagal menghubungkan ke Google. Coba lagi.");
+        loginInProgress.current = false;
+        setLoading(false);
+      }
     } catch {
       setError("Tidak dapat terhubung ke layanan login. Coba lagi sebentar.");
-    } finally {
+      loginInProgress.current = false;
       setLoading(false);
     }
   };
