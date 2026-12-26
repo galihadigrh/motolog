@@ -23,11 +23,19 @@ export async function GET(request: Request) {
   const providerError =
     requestUrl.searchParams.get("error_code") ??
     requestUrl.searchParams.get("error");
+  console.info("Google OAuth callback received", {
+    hasCode: Boolean(code),
+    providerError: providerError ?? null,
+    redirectPath: next,
+  });
+
   if (providerError) {
+    console.warn("Google OAuth provider returned an error", providerError);
     return loginError(requestUrl, "provider");
   }
 
   if (!code) {
+    console.warn("Google OAuth callback did not include a code");
     return loginError(requestUrl, "missing_code");
   }
 
@@ -40,6 +48,8 @@ export async function GET(request: Request) {
     return loginError(requestUrl, "exchange");
   }
 
+  console.info("Google OAuth code exchange succeeded");
+
   const {
     data: { user },
     error: userError,
@@ -50,5 +60,6 @@ export async function GET(request: Request) {
     return loginError(requestUrl, "session");
   }
 
+  console.info("Google OAuth session verified; redirecting", next);
   return NextResponse.redirect(new URL(next, requestUrl.origin));
 }
