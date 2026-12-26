@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export function PwaUpdates() {
+  const pathname = usePathname();
   const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
@@ -70,16 +72,24 @@ export function PwaUpdates() {
   if (!waitingWorker && !installPrompt) return null;
 
   return (
-    <div className="glass-nav fixed inset-x-5 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl p-3 md:hidden">
+    <div
+      role="status"
+      aria-live="polite"
+      className={`glass-nav fixed inset-x-4 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl p-3 md:hidden ${
+        pathname === "/login"
+          ? "top-[calc(0.75rem+env(safe-area-inset-top))]"
+          : "bottom-[calc(5.75rem+env(safe-area-inset-bottom))]"
+      }`}
+    >
       {waitingWorker ? (
         <>
           <p className="text-sm text-[#181914]">Pembaruan MotoLog tersedia.</p>
-          <button onClick={updateApp} className="shrink-0 rounded-xl bg-[#f2bd16] px-4 py-2 text-sm font-semibold text-[#181914]">Perbarui sekarang</button>
+          <button onClick={updateApp} className="min-h-11 shrink-0 rounded-xl bg-[#f2bd16] px-4 py-2 text-sm font-semibold text-[#181914]">Perbarui sekarang</button>
         </>
       ) : installPrompt ? (
         <>
           <p className="text-sm text-[#181914]">Pasang MotoLog di perangkat ini.</p>
-          <button onClick={installApp} className="shrink-0 rounded-xl bg-[#f2bd16] px-4 py-2 text-sm font-semibold text-[#181914]">Pasang aplikasi</button>
+          <button onClick={installApp} className="min-h-11 shrink-0 rounded-xl bg-[#f2bd16] px-4 py-2 text-sm font-semibold text-[#181914]">Pasang aplikasi</button>
         </>
       ) : null}
     </div>
