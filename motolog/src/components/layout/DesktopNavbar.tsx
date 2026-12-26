@@ -16,8 +16,8 @@ function DesktopNavbarContent() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 hidden border-b border-white/10 bg-[#091423]/85 backdrop-blur-md md:block">
-      <PageContainer className="flex h-16 items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-40 hidden px-6 pt-4 md:block lg:px-10">
+      <PageContainer className="glass-nav flex h-[68px] items-center justify-between rounded-full px-5 lg:px-7">
         <Link
           href="/"
           className="text-xl font-bold tracking-tight text-white transition hover:text-[#64dff0]"
@@ -28,7 +28,9 @@ function DesktopNavbarContent() {
         <nav className="flex items-center gap-6">
           {navItems.map((item) => {
             const isActive =
-              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
 
             return (
               <Link
@@ -40,7 +42,7 @@ function DesktopNavbarContent() {
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#64dff0] shadow-[0_0_8px_#64dff0]" />
+                  <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-[#64dff0]" />
                 )}
               </Link>
             );

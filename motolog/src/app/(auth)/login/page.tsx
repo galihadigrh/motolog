@@ -17,7 +17,7 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-dvh items-center justify-center px-4 py-8 md:px-8">
-      <div className="motolog-card grid w-full max-w-4xl grid-cols-1 overflow-hidden md:grid-cols-2">
+      <div className="motolog-card grid w-full max-w-5xl grid-cols-1 overflow-hidden md:grid-cols-2">
         {/* Karakter kartun khusus desktop */}
         <div className="peacock-panel hidden md:block">
           <MascotEyes isCoveringEyes={isCoveringEyes} />

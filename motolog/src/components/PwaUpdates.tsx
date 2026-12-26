@@ -70,7 +70,7 @@ export function PwaUpdates() {
   if (!waitingWorker && !installPrompt) return null;
 
   return (
-    <div className="fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#101d2b] p-3 shadow-2xl md:bottom-4">
+    <div className="glass-nav fixed inset-x-5 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl p-3 md:hidden">
       {waitingWorker ? (
         <>
           <p className="text-sm text-white">Pembaruan MotoLog tersedia.</p>

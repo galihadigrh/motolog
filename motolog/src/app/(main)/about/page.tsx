@@ -9,8 +9,8 @@ const features = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
-      <section className="motolog-card peacock-panel p-6 text-center sm:p-10">
+    <div className="mx-auto max-w-6xl space-y-6">
+      <section className="motolog-card peacock-panel p-8 text-center sm:p-14 lg:p-20">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#64dff0]">
           Tentang
         </p>
@@ -22,7 +22,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {features.map(({ icon: Icon, title, desc }) => (
           <article key={title} className="motolog-card p-5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#64dff0]/10 text-[#64dff0]">

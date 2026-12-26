@@ -47,55 +47,59 @@ export function LoginForm({
     }
 
     setLoading(true);
-    const supabase = createClient();
+    try {
+      const supabase = createClient();
 
-    if (mode === "login") {
-      const { error: authError } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      if (mode === "login") {
+        const { error: authError } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
 
-      setLoading(false);
+        if (authError) {
+          setError(
+            authError.message.toLowerCase().includes("invalid login credentials")
+              ? "Email atau password salah. Coba cek lagi."
+              : "Login gagal. Periksa koneksi internet lalu coba lagi."
+          );
+          return;
+        }
 
-      if (authError) {
-        setError("Email atau password salah. Coba cek lagi.");
+        onLoginSuccess();
         return;
       }
 
-      onLoginSuccess();
-      return;
-    }
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/verify`,
+        },
+      });
 
-    // Mode Daftar Akun (Register)
-    const { data, error: signUpError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/verify`,
-      },
-    });
-
-    setLoading(false);
-
-    if (signUpError) {
-      if (signUpError.message.toLowerCase().includes("already registered")) {
-        setError("Email ini sudah terdaftar. Silakan masuk.");
-      } else {
-        setError(signUpError.message || "Gagal mendaftar. Coba lagi.");
+      if (signUpError) {
+        if (signUpError.message.toLowerCase().includes("already registered")) {
+          setError("Email ini sudah terdaftar. Silakan masuk.");
+        } else {
+          setError(signUpError.message || "Gagal mendaftar. Coba lagi.");
+        }
+        return;
       }
-      return;
-    }
 
-    // Jika Confirm Email di Supabase mati, session langsung ada -> langsung masuk
-    if (data.session) {
-      onLoginSuccess();
-    } else {
-      setSuccessMsg(
-        "Akun berhasil dibuat! Cek inbox emailmu untuk verifikasi sebelum masuk."
-      );
-      setMode("login");
-      setPassword("");
-      setConfirmPassword("");
+      if (data.session) {
+        onLoginSuccess();
+      } else {
+        setSuccessMsg(
+          "Akun berhasil dibuat! Cek inbox emailmu untuk verifikasi sebelum masuk."
+        );
+        setMode("login");
+        setPassword("");
+        setConfirmPassword("");
+      }
+    } catch {
+      setError("Tidak dapat terhubung ke layanan login. Coba lagi sebentar.");
+    } finally {
+      setLoading(false);
     }
   };
 

@@ -9,17 +9,17 @@ export default function MainLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-dvh flex-col">
       <DesktopNavbar />
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/10 bg-[#091423]/90 px-4 backdrop-blur-md md:hidden">
+      <header className="glass-nav fixed inset-x-3 top-3 z-30 mx-auto flex h-12 max-w-lg items-center justify-between rounded-full px-4 md:hidden">
         <span className="text-lg font-bold tracking-tight text-white">
           Moto<span className="text-[#64dff0]">Log</span>
         </span>
         <LogoutButton compact />
       </header>
 
-      <main className="flex-1 py-6 pb-24 md:py-8 md:pb-12">
+      <main className="flex-1 pt-20 pb-28 md:pt-28 md:pb-12">
         <PageContainer>{children}</PageContainer>
       </main>
 

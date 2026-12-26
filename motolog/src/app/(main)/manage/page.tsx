@@ -370,12 +370,14 @@ export default function ManagePage() {
       )}
 
       {/* Form Tambah Motor (selalu siap tambah baru; berubah ke Edit saat tombol Edit motor diklik) */}
-      <VehicleForm
-        vehicle={editingVehicle}
-        saving={savingVehicle}
-        onCancel={() => setEditingVehicle(null)}
-        onSave={handleSaveVehicle}
-      />
+      <div id="vehicle-form" className="scroll-mt-24">
+        <VehicleForm
+          vehicle={editingVehicle}
+          saving={savingVehicle}
+          onCancel={() => setEditingVehicle(null)}
+          onSave={handleSaveVehicle}
+        />
+      </div>
 
       {activeComponentVehicle && (
         <div className="space-y-2">
