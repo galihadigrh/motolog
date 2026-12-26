@@ -299,7 +299,7 @@ export default function ManagePage() {
       setDeleteComponentTarget(null);
       setFeedback({
         type: "ok",
-        text: "Komponen berhasil dihapus (soft delete).",
+        text: "Komponen berhasil dihapus.",
       });
     } catch {
       setFeedback({ type: "err", text: "Gagal menghapus komponen." });
@@ -344,16 +344,16 @@ export default function ManagePage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <BackButton href="/" label="Kembali ke Home" />
+        <BackButton href="/" label="Kembali ke Beranda" />
 
         <button
           type="button"
           onClick={handleExportJson}
           disabled={exporting}
-          className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#34d399]/30 bg-[#34d399]/10 px-3.5 text-xs font-semibold text-[#34d399] transition hover:bg-[#34d399]/20 disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#64dff0]/30 bg-[#64dff0]/10 px-3.5 text-xs font-semibold text-[#64dff0] transition hover:bg-[#64dff0]/20 disabled:opacity-50"
         >
           <Download className="h-3.5 w-3.5" />
-          <span>{exporting ? "Menyiapkan..." : "Export JSON"}</span>
+          <span>{exporting ? "Menyiapkan..." : "Ekspor JSON"}</span>
         </button>
       </div>
 
@@ -361,7 +361,7 @@ export default function ManagePage() {
         <div
           className={`rounded-2xl border px-4 py-3 text-xs ${
             feedback.type === "ok"
-              ? "border-[#34d399]/30 bg-[#34d399]/10 text-[#6ee7b7]"
+              ? "border-[#64dff0]/30 bg-[#64dff0]/10 text-[#8ceaf4]"
               : "border-[#f87171]/30 bg-[#f87171]/10 text-[#fca5a5]"
           }`}
         >
@@ -387,7 +387,7 @@ export default function ManagePage() {
               <select
                 value={activeComponentVehicle.id}
                 onChange={(e) => setActiveComponentVehicleId(e.target.value)}
-                className="h-9 rounded-xl border border-zinc-800 bg-[#050a08] px-3 text-xs font-semibold text-white outline-none focus:border-[#00ff88]"
+                className="h-9 rounded-xl border border-zinc-800 bg-[#091423] px-3 text-xs font-semibold text-white outline-none focus:border-[#64dff0]"
               >
                 {vehicles.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -416,7 +416,7 @@ export default function ManagePage() {
         </h2>
 
         {vehicles.length === 0 ? (
-          <div className="motolog-card p-6 text-xs text-[#86a89b]">
+          <div className="motolog-card p-6 text-xs text-[#b1c4d6]">
             Belum ada motor. Tambahkan menggunakan form Tambah Motor di atas.
           </div>
         ) : (
@@ -437,9 +437,9 @@ export default function ManagePage() {
                     className="flex items-center gap-2.5 text-left"
                   >
                     {isExpanded ? (
-                      <ChevronDown className="h-4 w-4 text-[#34d399]" />
+                      <ChevronDown className="h-4 w-4 text-[#64dff0]" />
                     ) : (
-                      <ChevronRight className="h-4 w-4 text-[#86a89b]" />
+                      <ChevronRight className="h-4 w-4 text-[#b1c4d6]" />
                     )}
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -447,12 +447,12 @@ export default function ManagePage() {
                           {veh.name}
                         </span>
                         {veh.plate && (
-                          <span className="rounded-lg border border-[#34d399]/25 bg-[#34d399]/10 px-2 py-0.5 text-[11px] font-semibold text-[#34d399]">
+                          <span className="rounded-lg border border-[#64dff0]/25 bg-[#64dff0]/10 px-2 py-0.5 text-[11px] font-semibold text-[#64dff0]">
                             {veh.plate}
                           </span>
                         )}
                       </div>
-                      <p className="motolog-mono mt-0.5 text-xs text-[#86a89b]">
+                      <p className="motolog-mono mt-0.5 text-xs text-[#b1c4d6]">
                         {veh.current_km.toLocaleString("id-ID")} km ·{" "}
                         {items.length} komponen
                       </p>
@@ -466,7 +466,7 @@ export default function ManagePage() {
                         setActiveComponentVehicleId(veh.id);
                         setEditingComponent(null);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#34d399]/30 bg-[#34d399]/10 px-3 py-1.5 text-xs font-semibold text-[#34d399] transition hover:bg-[#34d399]/20"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#64dff0]/30 bg-[#64dff0]/10 px-3 py-1.5 text-xs font-semibold text-[#64dff0] transition hover:bg-[#64dff0]/20"
                     >
                       <span>+ Komponen</span>
                     </button>
@@ -477,7 +477,7 @@ export default function ManagePage() {
                         setEditingVehicle(veh);
                         window.scrollTo({ top: 140, behavior: "smooth" });
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0b1512] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#34d399]/50 hover:text-[#34d399]"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#081626] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#64dff0]/50 hover:text-[#64dff0]"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       <span>Edit</span>
@@ -496,9 +496,9 @@ export default function ManagePage() {
 
                 {/* Branch komponen servis khusus motor ini */}
                 {isExpanded && (
-                  <div className="ml-2 border-l-2 border-[#34d399]/30 pl-4">
+                  <div className="ml-2 border-l-2 border-[#64dff0]/30 pl-4">
                     {items.length === 0 ? (
-                      <p className="py-2 text-xs text-[#86a89b]">
+                      <p className="py-2 text-xs text-[#b1c4d6]">
                         Belum ada komponen servis untuk motor ini.
                       </p>
                     ) : (
@@ -512,7 +512,7 @@ export default function ManagePage() {
                               <p className="text-sm font-semibold text-white">
                                 {item.name}
                               </p>
-                              <p className="motolog-mono mt-0.5 text-xs text-[#86a89b]">
+                              <p className="motolog-mono mt-0.5 text-xs text-[#b1c4d6]">
                                 {item.interval_km
                                   ? `Tiap ${item.interval_km.toLocaleString("id-ID")} km`
                                   : "Tanpa interval KM"}
@@ -534,7 +534,7 @@ export default function ManagePage() {
                                     behavior: "smooth",
                                   });
                                 }}
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0b1512] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#34d399]/50 hover:text-[#34d399]"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#081626] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#64dff0]/50 hover:text-[#64dff0]"
                               >
                                 <Pencil className="h-3.5 w-3.5" />
                                 <span>Edit</span>

@@ -397,19 +397,19 @@ export default function HomePage() {
       <>
         {showSplash && <WelcomeSplash onFinish={handleFinishSplash} />}
         <section className="motolog-card flex flex-col items-center justify-center border-dashed p-10 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#34d399]/10 text-[#34d399]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#64dff0]/10 text-[#64dff0]">
             <Wrench className="h-6 w-6" />
           </div>
           <h1 className="mt-4 text-lg font-bold text-white">
             Belum ada kendaraan terdaftar
           </h1>
-          <p className="mt-1 max-w-sm text-sm text-[#86a89b]">
+          <p className="mt-1 max-w-sm text-sm text-[#b1c4d6]">
             Tambahkan motormu dulu untuk mulai memantau jadwal ganti oli dan
             komponen.
           </p>
           <Link
             href="/manage"
-            className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#34d399] px-5 text-sm font-bold text-[#0b1512] transition hover:bg-[#10b981]"
+            className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#64dff0] px-5 text-sm font-bold text-[#081626] transition hover:bg-[#48c6de]"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             <span>Tambah Motor</span>
@@ -433,10 +433,10 @@ export default function HomePage() {
         {/* Baris pemilih motor rapi di atas tanpa menumpuk konten kartu */}
         {vehicles.length > 1 && (
           <div className="flex items-center justify-between gap-3 px-1">
-            <span className="text-xs font-medium text-[#86a89b]">
+            <span className="text-xs font-medium text-[#b1c4d6]">
               Motor aktif ({vehicles.length})
             </span>
-            <div className="relative">
+            <div className="relative max-w-[60%]">
               <label htmlFor="home-vehicle-select" className="sr-only">
                 Pilih Motor
               </label>
@@ -444,16 +444,16 @@ export default function HomePage() {
                 id="home-vehicle-select"
                 value={activeVehicle.id}
                 onChange={(e) => handleSelectVehicle(e.target.value)}
-                className="h-9 appearance-none rounded-xl border border-[#34d399]/30 bg-[#0b1512] pl-3 pr-8 text-xs font-semibold text-white outline-none transition hover:border-[#34d399] focus:border-[#34d399]"
+                className="h-11 max-w-full appearance-none rounded-xl border border-[#64dff0]/30 bg-[#081626] pl-3 pr-8 text-xs font-semibold text-white outline-none transition hover:border-[#64dff0] focus:border-[#64dff0]"
               >
                 {vehicles.map((v) => (
-                  <option key={v.id} value={v.id} className="bg-[#0b1512]">
+                  <option key={v.id} value={v.id} className="bg-[#081626]">
                     {v.name}
                     {v.plate ? ` (${v.plate})` : ""}
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#34d399]" />
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64dff0]" />
             </div>
           </div>
         )}
@@ -465,6 +465,12 @@ export default function HomePage() {
           onOpenUpdateKm={() => setShowUpdateKm(true)}
         />
 
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-semibold tracking-tight">Jadwal servis</h2>
+          <Link href="/manage" className="flex min-h-11 items-center gap-1 text-sm text-cyan-200 sm:hidden">
+            <Plus size={16} /> Komponen
+          </Link>
+        </div>
         <StatusFilterBar
           activeFilter={activeFilter}
           counts={counts}
@@ -476,20 +482,20 @@ export default function HomePage() {
             <p className="text-sm font-medium text-white">
               Belum ada komponen tercatat untuk {activeVehicle.name}.
             </p>
-            <p className="mt-1 text-xs text-[#86a89b]">
+            <p className="mt-1 text-xs text-[#b1c4d6]">
               Tambahkan komponen manual seperti Oli Mesin, Filter Oli, atau
               Rantai.
             </p>
             <Link
               href="/manage"
-              className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#34d399] px-5 text-sm font-bold text-[#0b1512] transition hover:bg-[#10b981]"
+              className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#64dff0] px-5 text-sm font-bold text-[#081626] transition hover:bg-[#48c6de]"
             >
               <Plus className="h-4 w-4 stroke-[2.5]" />
               <span>Tambah Komponen</span>
             </Link>
           </section>
         ) : filteredComponents.length === 0 ? (
-          <section className="motolog-card p-8 text-center text-sm text-[#86a89b]">
+          <section className="motolog-card p-8 text-center text-sm text-[#b1c4d6]">
             Tidak ada komponen pada status ini.
           </section>
         ) : (
@@ -505,14 +511,6 @@ export default function HomePage() {
           </section>
         )}
 
-        {/* FAB khusus mobile */}
-        <Link
-          href="/manage"
-          aria-label="Kelola Motor & Komponen"
-          className="motolog-glow fixed bottom-20 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#34d399] text-[#0b1512] transition hover:bg-[#10b981] sm:hidden"
-        >
-          <Plus className="h-6 w-6 stroke-[2.5]" />
-        </Link>
 
         {showUpdateKm && (
           <UpdateKmModal

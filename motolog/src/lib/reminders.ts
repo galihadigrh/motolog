@@ -54,7 +54,7 @@ export function calculateReminder(
       remainingKm: null,
       remainingDays: null,
       progressPercent: 100,
-      labelText: "Mode log saja (tanpa reminder)",
+      labelText: "Hanya mencatat riwayat servis",
     };
   }
 
@@ -104,14 +104,14 @@ export function calculateReminder(
   const parts: string[] = [];
   if (remainingKm !== null) {
     parts.push(
-      remainingKm <= 0
+      remainingKm === 0 ? "Saatnya servis" : remainingKm < 0
         ? `Lewat ${Math.abs(remainingKm).toLocaleString("id-ID")} km`
         : `Sisa ${remainingKm.toLocaleString("id-ID")} km`
     );
   }
   if (remainingDays !== null) {
     parts.push(
-      remainingDays <= 0
+      remainingDays === 0 ? "Jatuh tempo hari ini" : remainingDays < 0
         ? `Lewat ${Math.abs(remainingDays)} hari`
         : `${remainingDays} hari lagi`
     );

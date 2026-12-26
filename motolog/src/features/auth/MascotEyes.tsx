@@ -135,11 +135,11 @@ export function MascotEyes({ isCoveringEyes }: MascotEyesProps) {
   return (
     <div className="relative flex h-full w-full flex-col items-center justify-end overflow-hidden bg-[radial-gradient(circle_at_50%_65%,rgba(0,255,136,0.12),transparent_68%)] px-6 pt-10">
       <div className="mb-auto self-start">
-        <p className="text-xs font-medium uppercase tracking-widest text-[#00ff88]/80">
+        <p className="text-xs font-medium uppercase tracking-widest text-[#64dff0]/80">
           ORLLAB Project
         </p>
         <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">
-          Moto<span className="text-[#00ff88]">Log</span>
+          Moto<span className="text-[#64dff0]">Log</span>
         </h2>
         <p className="mt-1 text-sm text-zinc-400">
           Pantau jadwal oli & komponen motormu tanpa ribet.
@@ -190,7 +190,7 @@ export function MascotEyes({ isCoveringEyes }: MascotEyesProps) {
                       cx={leftEyeX + leftOffset.dx}
                       cy={eyeY + leftOffset.dy}
                       r={char.pupilRadius}
-                      fill="#050505"
+                      fill="#091423"
                       className="transition-transform duration-75 ease-out"
                     />
                   </>
@@ -200,7 +200,7 @@ export function MascotEyes({ isCoveringEyes }: MascotEyesProps) {
                       eyeY + char.eyeRadius * 0.7
                     } ${leftEyeX + char.eyeRadius * 0.85} ${eyeY}`}
                     fill="none"
-                    stroke="#00ff88"
+                    stroke="#64dff0"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
@@ -221,7 +221,7 @@ export function MascotEyes({ isCoveringEyes }: MascotEyesProps) {
                       cx={rightEyeX + rightOffset.dx}
                       cy={eyeY + rightOffset.dy}
                       r={char.pupilRadius}
-                      fill="#050505"
+                      fill="#091423"
                       className="transition-transform duration-75 ease-out"
                     />
                   </>
@@ -231,7 +231,7 @@ export function MascotEyes({ isCoveringEyes }: MascotEyesProps) {
                       eyeY + char.eyeRadius * 0.7
                     } ${rightEyeX + char.eyeRadius * 0.85} ${eyeY}`}
                     fill="none"
-                    stroke="#00ff88"
+                    stroke="#64dff0"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
@@ -267,7 +267,7 @@ export function MascotEyes({ isCoveringEyes }: MascotEyesProps) {
                   cy={char.y + char.mouthY}
                   rx="4.5"
                   ry="3.5"
-                  fill="#050505"
+                  fill="#091423"
                   stroke="#d1fae5"
                   strokeWidth="1.5"
                 />

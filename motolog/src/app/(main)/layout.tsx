@@ -12,9 +12,9 @@ export default function MainLayout({
     <div className="min-h-screen flex flex-col">
       <DesktopNavbar />
 
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-emerald-500/15 bg-[#050505]/90 px-4 backdrop-blur-md md:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/10 bg-[#091423]/90 px-4 backdrop-blur-md md:hidden">
         <span className="text-lg font-bold tracking-tight text-white">
-          Moto<span className="text-[#00ff88]">Log</span>
+          Moto<span className="text-[#64dff0]">Log</span>
         </span>
         <LogoutButton compact />
       </header>

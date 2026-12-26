@@ -106,7 +106,7 @@ export function ComponentForm({
           placeholder="Contoh: Oli Mesin, Filter Oli, Rantai"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="h-11 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#00ff88]"
+          className="h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
         />
       </div>
 
@@ -122,7 +122,7 @@ export function ComponentForm({
             placeholder="Misal: 2000"
             value={intervalKm}
             onChange={(e) => setIntervalKm(e.target.value)}
-            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#00ff88]"
+            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
           />
         </div>
 
@@ -137,7 +137,7 @@ export function ComponentForm({
             placeholder="Misal: 60"
             value={intervalDays}
             onChange={(e) => setIntervalDays(e.target.value)}
-            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#00ff88]"
+            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
           />
         </div>
       </div>
@@ -153,7 +153,7 @@ export function ComponentForm({
             min={0}
             value={lastServiceKm}
             onChange={(e) => setLastServiceKm(e.target.value)}
-            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-3.5 text-sm text-white outline-none focus:border-[#00ff88]"
+            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white outline-none focus:border-[#64dff0]"
           />
         </div>
 
@@ -165,7 +165,7 @@ export function ComponentForm({
             type="date"
             value={lastServiceDate}
             onChange={(e) => setLastServiceDate(e.target.value)}
-            className="h-11 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-3.5 text-sm text-white outline-none focus:border-[#00ff88]"
+            className="h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white outline-none focus:border-[#64dff0]"
           />
         </div>
       </div>
@@ -179,7 +179,7 @@ export function ComponentForm({
           placeholder="Merk, harga, atau nama bengkel"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          className="w-full rounded-xl border border-zinc-800 bg-[#050a08] p-3 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#00ff88]"
+          className="w-full rounded-xl border border-zinc-800 bg-[#091423] p-3 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
         />
       </div>
 
@@ -187,7 +187,7 @@ export function ComponentForm({
         <button
           type="submit"
           disabled={saving}
-          className="motolog-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#00ff88] px-5 text-sm font-bold text-[#050505] transition hover:bg-[#10b981] disabled:opacity-50"
+          className="motolog-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#64dff0] px-5 text-sm font-bold text-[#091423] transition hover:bg-[#48c6de] disabled:opacity-50"
         >
           {editingItem ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4 stroke-[2.5]" />}
           <span>

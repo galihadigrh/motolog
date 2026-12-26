@@ -25,7 +25,7 @@ export function ServiceTimeline({ logs }: ServiceTimelineProps) {
         <p className="text-sm font-medium text-zinc-200">
           Belum ada riwayat servis untuk komponen ini.
         </p>
-        <p className="mt-1 text-xs text-zinc-500">
+        <p className="mt-1 text-xs text-slate-400">
           Catatan baru akan muncul otomatis setiap kali kamu menekan &quot;Sudah Ganti&quot;.
         </p>
       </section>
@@ -40,17 +40,17 @@ export function ServiceTimeline({ logs }: ServiceTimelineProps) {
         {logs.map((log, index) => (
           <li key={log.id} className="relative">
             <span
-              className={`absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#050505] ${
+              className={`absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#091423] ${
                 index === 0
-                  ? "bg-[#00ff88] shadow-[0_0_8px_#00ff88]"
+                  ? "bg-[#64dff0] shadow-[0_0_8px_#64dff0]"
                   : "bg-emerald-500/50"
               }`}
             />
 
-            <div className="rounded-xl border border-emerald-500/10 bg-[#050a08] p-4">
+            <div className="rounded-xl border border-emerald-500/10 bg-[#091423] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-200">
-                  <Calendar className="h-3.5 w-3.5 text-[#00ff88]" />
+                  <Calendar className="h-3.5 w-3.5 text-[#64dff0]" />
                   {formatDateID(log.date)}
                 </span>
 

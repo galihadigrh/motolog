@@ -84,7 +84,7 @@ export function DatePillPicker({
         <button
           type="button"
           onClick={() => nativeInputRef.current?.showPicker?.() ?? nativeInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-zinc-300 transition hover:border-[#34d399]/40 hover:text-[#34d399]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-zinc-300 transition hover:border-[#64dff0]/40 hover:text-[#64dff0]"
         >
           <Calendar className="h-3.5 w-3.5" />
           <span>Pilih tanggal lain</span>
@@ -111,9 +111,9 @@ export function DatePillPicker({
               onClick={() => onChange(day.iso)}
               className={`flex flex-col items-center justify-center rounded-2xl py-2 transition-all duration-200 ease-out ${
                 isActive
-                  ? "scale-105 bg-[#34d399] text-[#0b1512] shadow-[0_4px_14px_rgba(52,211,153,0.28)]"
+                  ? "scale-105 bg-[#64dff0] text-[#081626] shadow-[0_4px_14px_rgba(52,211,153,0.28)]"
                   : day.isToday
-                  ? "border border-[#34d399]/45 bg-white/[0.04] text-zinc-100 hover:bg-white/[0.08]"
+                  ? "border border-[#64dff0]/45 bg-white/[0.04] text-zinc-100 hover:bg-white/[0.08]"
                   : "border border-white/[0.06] bg-white/[0.02] text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200"
               }`}
             >

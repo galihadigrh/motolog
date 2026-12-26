@@ -36,13 +36,13 @@ export function Toast({ toast, onDismiss, duration = 3000 }: ToastProps) {
         className={`motolog-morph-in flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md ${
           isError
             ? "border-red-400/30 bg-[#1a1112]/95 text-red-200"
-            : "border-[#34d399]/30 bg-[#111e1a]/95 text-zinc-100"
+            : "border-[#64dff0]/30 bg-[#122336]/95 text-zinc-100"
         }`}
       >
         {isError ? (
           <AlertCircle className="h-4 w-4 shrink-0 text-[#f87171]" />
         ) : (
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#34d399]" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#64dff0]" />
         )}
         <span className="flex-1">{toast.text}</span>
         <button

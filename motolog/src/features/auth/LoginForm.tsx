@@ -103,29 +103,29 @@ export function LoginForm({
 
   return (
     <div className="flex w-full flex-col justify-center p-6 sm:p-10">
-      <div className="mb-6">
+      <div className="peacock-panel -mx-6 -mt-6 mb-6 p-6 sm:-mx-10 sm:-mt-10 sm:p-10 md:bg-none">
         <p className="text-xl font-bold tracking-tight text-white md:hidden">
-          Moto<span className="text-[#34d399]">Log</span>
+          Moto<span className="text-[#64dff0]">Log</span>
         </p>
         <h1 className="mt-1 text-2xl font-bold text-white">
-          {isRegister ? "Daftar Akun MotoLog" : "Masuk ke MotoLog"}
+          {isRegister ? "Buat akun" : "Selamat datang"}
         </h1>
-        <p className="mt-1 text-sm text-[#86a89b]">
+        <p className="mt-1 text-sm text-[#b1c4d6]">
           {isRegister
             ? "Buat akun baru untuk mulai mencatat servis motormu."
-            : "Catat jadwal ganti oli dan servis motor dengan rapi."}
+            : "Masuk untuk melihat jadwal servis motormu."}
         </p>
       </div>
 
       {/* Toggle Masuk / Daftar */}
-      <div className="mb-5 grid grid-cols-2 rounded-xl border border-white/10 bg-[#050a08] p-1">
+      <div className="mb-5 grid grid-cols-2 rounded-xl border border-white/10 bg-[#091423] p-1">
         <button
           type="button"
           onClick={() => switchMode("login")}
-          className={`h-9 rounded-lg text-xs font-semibold transition ${
+          className={`h-11 rounded-lg text-sm font-semibold transition ${
             !isRegister
-              ? "bg-[#34d399] text-[#0b1512]"
-              : "text-[#86a89b] hover:text-white"
+              ? "bg-[#64dff0] text-[#081626]"
+              : "text-[#b1c4d6] hover:text-white"
           }`}
         >
           Masuk
@@ -133,10 +133,10 @@ export function LoginForm({
         <button
           type="button"
           onClick={() => switchMode("register")}
-          className={`h-9 rounded-lg text-xs font-semibold transition ${
+          className={`h-11 rounded-lg text-sm font-semibold transition ${
             isRegister
-              ? "bg-[#34d399] text-[#0b1512]"
-              : "text-[#86a89b] hover:text-white"
+              ? "bg-[#64dff0] text-[#081626]"
+              : "text-[#b1c4d6] hover:text-white"
           }`}
         >
           Daftar
@@ -148,8 +148,8 @@ export function LoginForm({
 
       <div className="my-5 flex items-center gap-3">
         <div className="h-px flex-1 bg-zinc-800" />
-        <span className="text-xs text-zinc-500">
-          {isRegister ? "atau daftar manual" : "atau masuk manual"}
+        <span className="text-xs text-slate-400">
+          atau gunakan email
         </span>
         <div className="h-px flex-1 bg-zinc-800" />
       </div>
@@ -169,7 +169,7 @@ export function LoginForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="nama@email.com"
-            className="h-12 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-4 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-[#34d399] focus:shadow-[0_0_0_3px_rgba(52,211,153,0.12)]"
+            className="h-12 w-full rounded-xl border border-zinc-800 bg-[#091423] px-4 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#64dff0] focus:shadow-[0_0_0_3px_rgba(52,211,153,0.12)]"
           />
         </div>
 
@@ -193,7 +193,7 @@ export function LoginForm({
               placeholder={
                 isRegister ? "Minimal 6 karakter" : "Masukkan password"
               }
-              className="h-12 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-4 pr-11 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-[#34d399] focus:shadow-[0_0_0_3px_rgba(52,211,153,0.12)]"
+              className="h-12 w-full rounded-xl border border-zinc-800 bg-[#091423] px-4 pr-11 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#64dff0] focus:shadow-[0_0_0_3px_rgba(52,211,153,0.12)]"
             />
             <button
               type="button"
@@ -205,7 +205,7 @@ export function LoginForm({
               aria-label={
                 showPassword ? "Sembunyikan password" : "Lihat password"
               }
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200"
+              className="absolute right-0 grid size-11 place-items-center top-1/2 -translate-y-1/2 text-slate-400 hover:text-zinc-200"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -233,7 +233,7 @@ export function LoginForm({
               onFocus={() => onPasswordFocusChange(!showPassword)}
               onBlur={() => onPasswordFocusChange(false)}
               placeholder="Ulangi password"
-              className="h-12 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-4 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-[#34d399] focus:shadow-[0_0_0_3px_rgba(52,211,153,0.12)]"
+              className="h-12 w-full rounded-xl border border-zinc-800 bg-[#091423] px-4 text-sm text-white placeholder-slate-400 outline-none transition focus:border-[#64dff0] focus:shadow-[0_0_0_3px_rgba(52,211,153,0.12)]"
             />
           </div>
         )}
@@ -245,7 +245,7 @@ export function LoginForm({
         )}
 
         {successMsg && (
-          <p className="rounded-lg border border-[#34d399]/30 bg-[#34d399]/10 px-3 py-2 text-xs text-[#6ee7b7]">
+          <p className="rounded-lg border border-[#64dff0]/30 bg-[#64dff0]/10 px-3 py-2 text-xs text-[#8ceaf4]">
             {successMsg}
           </p>
         )}
@@ -253,7 +253,7 @@ export function LoginForm({
         <button
           type="submit"
           disabled={loading}
-          className="motolog-glow h-12 w-full rounded-xl bg-[#34d399] text-sm font-bold text-[#0b1512] transition hover:bg-[#10b981] disabled:opacity-60"
+          className="motolog-glow h-12 w-full rounded-xl bg-[#64dff0] text-sm font-bold text-[#081626] transition hover:bg-[#48c6de] disabled:opacity-60"
         >
           {loading
             ? "Memproses..."

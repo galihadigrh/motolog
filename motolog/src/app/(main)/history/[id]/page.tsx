@@ -134,8 +134,8 @@ function HistoryPageContent() {
   if (!component) {
     return (
       <div className="space-y-4">
-        <BackButton href="/" label="Kembali ke Home" />
-        <div className="motolog-card p-6 text-sm text-[#86a89b]">
+        <BackButton href="/" label="Kembali ke Beranda" />
+        <div className="motolog-card p-6 text-sm text-[#b1c4d6]">
           {errorMsg ?? "Komponen tidak ditemukan."}
         </div>
       </div>
@@ -145,12 +145,12 @@ function HistoryPageContent() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <BackButton href="/" label="Kembali ke Home" />
+        <BackButton href="/" label="Kembali ke Beranda" />
 
         <div className="flex items-center gap-2">
           <Link
             href="/manage"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition hover:border-[#34d399]/50 hover:text-[#34d399]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition hover:border-[#64dff0]/50 hover:text-[#64dff0]"
           >
             <Pencil className="h-3.5 w-3.5" />
             <span>Edit Komponen</span>
@@ -159,7 +159,7 @@ function HistoryPageContent() {
           <button
             type="button"
             onClick={() => setShowAddLog(true)}
-            className="motolog-glow inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#34d399] px-3.5 text-xs font-bold text-[#0b1512] transition hover:bg-[#10b981]"
+            className="motolog-glow inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#64dff0] px-3.5 text-xs font-bold text-[#081626] transition hover:bg-[#48c6de]"
           >
             <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
             <span>Catat Servis</span>
@@ -174,11 +174,11 @@ function HistoryPageContent() {
       )}
 
       <section className="motolog-card p-5 sm:p-6">
-        <p className="text-xs font-medium uppercase tracking-wider text-[#34d399]">
+        <p className="text-xs font-medium uppercase tracking-wider text-[#64dff0]">
           Riwayat Servis
         </p>
         <h1 className="mt-1 text-xl font-bold text-white">{component.name}</h1>
-        <p className="motolog-mono mt-1.5 text-xs text-[#86a89b]">
+        <p className="motolog-mono mt-1.5 text-xs text-[#b1c4d6]">
           {component.interval_km
             ? `Interval ${component.interval_km.toLocaleString("id-ID")} km`
             : "Tanpa interval KM"}
@@ -188,7 +188,7 @@ function HistoryPageContent() {
             : "Tanpa interval hari"}
         </p>
         {component.note && (
-          <p className="mt-2 text-xs text-[#86a89b]/80">{component.note}</p>
+          <p className="mt-2 text-xs text-[#b1c4d6]/80">{component.note}</p>
         )}
       </section>
 
