@@ -53,10 +53,10 @@ export function VehicleForm({
     <form onSubmit={handleSubmit} className="motolog-card space-y-4 p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-white">
+          <h2 className="text-base font-bold text-[#181914]">
             {isEditing ? `Edit Motor: ${vehicle?.name}` : "Tambah Motor"}
           </h2>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <p className="mt-0.5 text-xs text-[#62645c]">
             {isEditing
               ? "Perbarui nama, plat nomor, atau odometer motor yang dipilih."
               : "Tambahkan motor baru ke daftar garasimu."}
@@ -67,7 +67,7 @@ export function VehicleForm({
           <button
             type="button"
             onClick={onCancel}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/10 bg-[#091423] px-2.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#20211d]/15 bg-[#fffef7] px-2.5 text-xs font-medium text-[#303129] transition hover:border-white/25 hover:text-[#181914]"
           >
             <X className="h-3.5 w-3.5" />
             <span>Batal</span>
@@ -77,7 +77,7 @@ export function VehicleForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="sm:col-span-2">
-          <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+          <label className="mb-1.5 block text-xs font-medium text-[#303129]">
             Nama Kendaraan *
           </label>
           <input
@@ -86,12 +86,12 @@ export function VehicleForm({
             placeholder="Contoh: Yamaha Vixion 2019"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
+            className="h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] placeholder-zinc-600 outline-none focus:border-[#f2bd16]"
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+          <label className="mb-1.5 block text-xs font-medium text-[#303129]">
             Plat Nomor (opsional)
           </label>
           <input
@@ -99,14 +99,14 @@ export function VehicleForm({
             placeholder="AG 2581 EAI"
             value={plate}
             onChange={(e) => setPlate(e.target.value.toUpperCase())}
-            className="h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
+            className="h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] placeholder-zinc-600 outline-none focus:border-[#f2bd16]"
           />
         </div>
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="w-full sm:max-w-[220px]">
-          <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+          <label className="mb-1.5 block text-xs font-medium text-[#303129]">
             KM Saat Ini (Est. KM)
           </label>
           <input
@@ -116,14 +116,14 @@ export function VehicleForm({
             required
             value={currentKm}
             onChange={(e) => setCurrentKm(e.target.value)}
-            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white outline-none focus:border-[#64dff0]"
+            className="motolog-mono h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] outline-none focus:border-[#f2bd16]"
           />
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="motolog-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#64dff0] px-5 text-sm font-bold text-[#091423] transition hover:bg-[#48c6de] disabled:opacity-50"
+          className="motolog-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e] disabled:opacity-50"
         >
           {isEditing ? (
             <Save className="h-4 w-4" />

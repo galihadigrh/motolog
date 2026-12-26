@@ -180,7 +180,7 @@ export default function ManagePage() {
   };
 
   const handleConfirmDeleteVehicle = async () => {
-    if (!deleteVehicleTarget) return;
+    if (!deleteVehicleTarget || deletingVehicle) return;
     setDeletingVehicle(true);
     setFeedback(null);
     try {
@@ -276,7 +276,7 @@ export default function ManagePage() {
   };
 
   const handleConfirmDeleteComponent = async () => {
-    if (!deleteComponentTarget) return;
+    if (!deleteComponentTarget || deletingComponent) return;
     setDeletingComponent(true);
     setFeedback(null);
 
@@ -350,7 +350,7 @@ export default function ManagePage() {
           type="button"
           onClick={handleExportJson}
           disabled={exporting}
-          className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#64dff0]/30 bg-[#64dff0]/10 px-3.5 text-xs font-semibold text-[#64dff0] transition hover:bg-[#64dff0]/20 disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-2 rounded-xl border border-[#f2bd16]/30 bg-[#f2bd16]/10 px-3.5 text-xs font-semibold text-[#087e68] transition hover:bg-[#f2bd16]/20 disabled:opacity-50"
         >
           <Download className="h-3.5 w-3.5" />
           <span>{exporting ? "Menyiapkan..." : "Ekspor JSON"}</span>
@@ -361,8 +361,8 @@ export default function ManagePage() {
         <div
           className={`rounded-2xl border px-4 py-3 text-xs ${
             feedback.type === "ok"
-              ? "border-[#64dff0]/30 bg-[#64dff0]/10 text-[#8ceaf4]"
-              : "border-[#f87171]/30 bg-[#f87171]/10 text-[#fca5a5]"
+              ? "border-[#f2bd16]/30 bg-[#f2bd16]/10 text-[#087e68]"
+              : "border-[#f87171]/30 bg-[#f87171]/10 text-[#b42318]"
           }`}
         >
           {feedback.text}
@@ -383,13 +383,13 @@ export default function ManagePage() {
         <div className="space-y-2">
           {vehicles.length > 1 && !editingComponent && (
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <span className="text-xs font-medium text-zinc-400">
+              <span className="text-xs font-medium text-[#62645c]">
                 Target motor komponen:
               </span>
               <select
                 value={activeComponentVehicle.id}
                 onChange={(e) => setActiveComponentVehicleId(e.target.value)}
-                className="h-9 rounded-xl border border-zinc-800 bg-[#091423] px-3 text-xs font-semibold text-white outline-none focus:border-[#64dff0]"
+                className="h-9 rounded-xl border border-[#20211d] bg-[#fffef7] px-3 text-xs font-semibold text-[#181914] outline-none focus:border-[#f2bd16]"
               >
                 {vehicles.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -413,12 +413,12 @@ export default function ManagePage() {
 
       {/* Satu wrap per motor dengan branch komponen servis di bawahnya */}
       <section className="space-y-4">
-        <h2 className="px-1 text-base font-bold text-white">
+        <h2 className="px-1 text-base font-bold text-[#181914]">
           Daftar Motor & Komponen ({vehicles.length})
         </h2>
 
         {vehicles.length === 0 ? (
-          <div className="motolog-card p-6 text-xs text-[#b1c4d6]">
+          <div className="motolog-card p-6 text-xs text-[#62645c]">
             Belum ada motor. Tambahkan menggunakan form Tambah Motor di atas.
           </div>
         ) : (
@@ -432,29 +432,29 @@ export default function ManagePage() {
                 className="motolog-card space-y-4 p-5 sm:p-6"
               >
                 {/* Header motor di dalam wrap */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#20211d]/15 pb-4">
                   <button
                     type="button"
                     onClick={() => toggleVehicleBranch(veh.id)}
                     className="flex items-center gap-2.5 text-left"
                   >
                     {isExpanded ? (
-                      <ChevronDown className="h-4 w-4 text-[#64dff0]" />
+                      <ChevronDown className="h-4 w-4 text-[#087e68]" />
                     ) : (
-                      <ChevronRight className="h-4 w-4 text-[#b1c4d6]" />
+                      <ChevronRight className="h-4 w-4 text-[#62645c]" />
                     )}
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-base font-bold text-white">
+                        <span className="text-base font-bold text-[#181914]">
                           {veh.name}
                         </span>
                         {veh.plate && (
-                          <span className="rounded-lg border border-[#64dff0]/25 bg-[#64dff0]/10 px-2 py-0.5 text-[11px] font-semibold text-[#64dff0]">
+                          <span className="rounded-lg border border-[#f2bd16]/25 bg-[#f2bd16]/10 px-2 py-0.5 text-[11px] font-semibold text-[#087e68]">
                             {veh.plate}
                           </span>
                         )}
                       </div>
-                      <p className="motolog-mono mt-0.5 text-xs text-[#b1c4d6]">
+                      <p className="motolog-mono mt-0.5 text-xs text-[#62645c]">
                         {veh.current_km.toLocaleString("id-ID")} km ·{" "}
                         {items.length} komponen
                       </p>
@@ -468,7 +468,7 @@ export default function ManagePage() {
                         setActiveComponentVehicleId(veh.id);
                         setEditingComponent(null);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#64dff0]/30 bg-[#64dff0]/10 px-3 py-1.5 text-xs font-semibold text-[#64dff0] transition hover:bg-[#64dff0]/20"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#f2bd16]/30 bg-[#f2bd16]/10 px-3 py-1.5 text-xs font-semibold text-[#087e68] transition hover:bg-[#f2bd16]/20"
                     >
                       <span>+ Komponen</span>
                     </button>
@@ -479,7 +479,7 @@ export default function ManagePage() {
                         setEditingVehicle(veh);
                         window.scrollTo({ top: 140, behavior: "smooth" });
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#081626] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#64dff0]/50 hover:text-[#64dff0]"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#20211d]/15 bg-[#f1eed8] px-3 py-1.5 text-xs font-medium text-[#303129] transition hover:border-[#f2bd16]/50 hover:text-[#087e68]"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       <span>Edit</span>
@@ -488,7 +488,7 @@ export default function ManagePage() {
                     <button
                       type="button"
                       onClick={() => setDeleteVehicleTarget(veh)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#fca5a5] transition hover:bg-[#f87171]/20"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#b42318] transition hover:bg-[#f87171]/20"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Hapus</span>
@@ -498,9 +498,9 @@ export default function ManagePage() {
 
                 {/* Branch komponen servis khusus motor ini */}
                 {isExpanded && (
-                  <div className="ml-2 border-l-2 border-[#64dff0]/30 pl-4">
+                  <div className="ml-2 border-l-2 border-[#f2bd16]/30 pl-4">
                     {items.length === 0 ? (
-                      <p className="py-2 text-xs text-[#b1c4d6]">
+                      <p className="py-2 text-xs text-[#62645c]">
                         Belum ada komponen servis untuk motor ini.
                       </p>
                     ) : (
@@ -511,10 +511,10 @@ export default function ManagePage() {
                             className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
                           >
                             <div>
-                              <p className="text-sm font-semibold text-white">
+                              <p className="text-sm font-semibold text-[#181914]">
                                 {item.name}
                               </p>
-                              <p className="motolog-mono mt-0.5 text-xs text-[#b1c4d6]">
+                              <p className="motolog-mono mt-0.5 text-xs text-[#62645c]">
                                 {item.interval_km
                                   ? `Tiap ${item.interval_km.toLocaleString("id-ID")} km`
                                   : "Tanpa interval KM"}
@@ -536,7 +536,7 @@ export default function ManagePage() {
                                     behavior: "smooth",
                                   });
                                 }}
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#081626] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#64dff0]/50 hover:text-[#64dff0]"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#20211d]/15 bg-[#f1eed8] px-3 py-1.5 text-xs font-medium text-[#303129] transition hover:border-[#f2bd16]/50 hover:text-[#087e68]"
                               >
                                 <Pencil className="h-3.5 w-3.5" />
                                 <span>Edit</span>
@@ -545,7 +545,7 @@ export default function ManagePage() {
                               <button
                                 type="button"
                                 onClick={() => setDeleteComponentTarget(item)}
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#fca5a5] transition hover:bg-[#f87171]/20"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#b42318] transition hover:bg-[#f87171]/20"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                                 <span>Hapus</span>

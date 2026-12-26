@@ -40,27 +40,27 @@ export function UpdateKmModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-      <div className="motolog-morph-in w-full max-w-md rounded-t-3xl border border-white/10 bg-[#122336] p-5 shadow-2xl sm:rounded-3xl sm:p-6">
+      <div className="motolog-morph-in w-full max-w-md rounded-t-3xl border border-[#20211d]/15 bg-[#fffef7] p-5 shadow-2xl sm:rounded-3xl sm:p-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white">Update Jarak Tempuh</h2>
+          <h2 className="text-lg font-bold text-[#181914]">Update Jarak Tempuh</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="rounded-full p-1.5 text-[#b1c4d6] transition hover:bg-white/10 hover:text-white"
+            className="rounded-full p-1.5 text-[#62645c] transition hover:bg-white/10 hover:text-[#181914]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/[0.08] bg-[#081626] p-1">
+        <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#20211d]/15 bg-[#f1eed8] p-1">
           <button
             type="button"
             onClick={() => setMode("add")}
             className={`rounded-xl py-2 text-xs font-semibold transition ${
               mode === "add"
-                ? "bg-[#64dff0] text-[#081626]"
-                : "text-[#b1c4d6] hover:text-white"
+                ? "bg-[#f2bd16] text-[#181914]"
+                : "text-[#62645c] hover:text-[#181914]"
             }`}
           >
             + Tambah Jarak
@@ -70,8 +70,8 @@ export function UpdateKmModal({
             onClick={() => setMode("set")}
             className={`rounded-xl py-2 text-xs font-semibold transition ${
               mode === "set"
-                ? "bg-[#64dff0] text-[#081626]"
-                : "text-[#b1c4d6] hover:text-white"
+                ? "bg-[#f2bd16] text-[#181914]"
+                : "text-[#62645c] hover:text-[#181914]"
             }`}
           >
             Total odometer
@@ -87,7 +87,7 @@ export function UpdateKmModal({
                     key={km}
                     type="button"
                     onClick={() => setDelta(String((Number(delta) || 0) + km))}
-                    className="motolog-mono rounded-2xl border border-white/[0.08] bg-[#081626] py-2.5 text-xs font-semibold text-[#8ceaf4] transition hover:border-[#64dff0]/50 hover:bg-[#64dff0]/10"
+                    className="motolog-mono rounded-2xl border border-[#20211d]/15 bg-[#f1eed8] py-2.5 text-xs font-semibold text-[#087e68] transition hover:border-[#f2bd16]/50 hover:bg-[#f2bd16]/10"
                   >
                     +{km} km
                   </button>
@@ -97,7 +97,7 @@ export function UpdateKmModal({
               <div>
                 <label
                   htmlFor="delta-km"
-                  className="mb-1.5 block text-xs font-medium text-[#b1c4d6]"
+                  className="mb-1.5 block text-xs font-medium text-[#62645c]"
                 >
                   Jarak perjalanan (km)
                 </label>
@@ -109,15 +109,15 @@ export function UpdateKmModal({
                   placeholder="0"
                   value={delta}
                   onChange={(e) => setDelta(e.target.value)}
-                  className="motolog-mono h-14 w-full rounded-2xl border border-white/10 bg-[#081626] px-4 text-center text-2xl font-bold text-white outline-none transition focus:border-[#64dff0]"
+                  className="motolog-mono h-14 w-full rounded-2xl border border-[#20211d]/15 bg-[#f1eed8] px-4 text-center text-2xl font-bold text-[#181914] outline-none transition focus:border-[#f2bd16]"
                 />
               </div>
 
-              <p className="text-center text-xs text-[#b1c4d6]">
+              <p className="text-center text-xs text-[#62645c]">
                 Total baru:{" "}
-                <span className="motolog-mono font-semibold text-white">
+                <span className="motolog-mono font-semibold text-[#181914]">
                   {currentKm.toLocaleString("id-ID")} →{" "}
-                  <span className="text-[#64dff0]">
+                  <span className="text-[#087e68]">
                     {nextTotalKm.toLocaleString("id-ID")} KM
                   </span>
                 </span>
@@ -128,7 +128,7 @@ export function UpdateKmModal({
               <div>
                 <label
                   htmlFor="total-km"
-                  className="mb-1.5 block text-xs font-medium text-[#b1c4d6]"
+                  className="mb-1.5 block text-xs font-medium text-[#62645c]"
                 >
                   Angka Total Odometer (KM)
                 </label>
@@ -139,12 +139,12 @@ export function UpdateKmModal({
                   min={0}
                   value={absoluteKm}
                   onChange={(e) => setAbsoluteKm(e.target.value)}
-                  className="motolog-mono h-14 w-full rounded-2xl border border-white/10 bg-[#081626] px-4 text-center text-2xl font-bold text-white outline-none transition focus:border-[#64dff0]"
+                  className="motolog-mono h-14 w-full rounded-2xl border border-[#20211d]/15 bg-[#f1eed8] px-4 text-center text-2xl font-bold text-[#181914] outline-none transition focus:border-[#f2bd16]"
                 />
               </div>
 
               {(isLowerThanCurrent || isLowerThanLastService) && (
-                <div className="flex items-start gap-2 rounded-2xl border border-[#fbbf24]/30 bg-[#fbbf24]/10 p-3 text-xs text-[#fde68a]">
+                <div className="flex items-start gap-2 rounded-2xl border border-[#fbbf24]/30 bg-[#fbbf24]/10 p-3 text-xs text-[#8b5d00]">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#fbbf24]" />
                   <span>
                     {isLowerThanLastService
@@ -159,7 +159,7 @@ export function UpdateKmModal({
           <button
             type="submit"
             disabled={saving || (mode === "add" && parsedDelta <= 0)}
-            className="motolog-glow h-12 w-full rounded-2xl bg-[#64dff0] text-sm font-bold text-[#081626] transition hover:bg-[#48c6de] disabled:opacity-50"
+            className="motolog-glow h-12 w-full rounded-2xl bg-[#f2bd16] text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e] disabled:opacity-50"
           >
             {saving ? "Menyimpan..." : "Simpan Perubahan"}
           </button>

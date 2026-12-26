@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080f1c",
+  themeColor: "#f5f3e4",
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      <body className="font-sans antialiased selection:bg-[#64dff0]/20 selection:text-[#64dff0]">
+      <body className="font-sans antialiased selection:bg-[#f2bd16]/20 selection:text-[#087e68]">
         <PwaUpdates />
         {children}
       </body>

@@ -4,8 +4,8 @@
   "description": "Catat jadwal ganti oli dan komponen motor secara manual.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#080f1c",
+  "background_color": "#f5f3e4",
+  "theme_color": "#f5f3e4",
   "icons": [
     {
       "src": "/icons/icon-192.png",

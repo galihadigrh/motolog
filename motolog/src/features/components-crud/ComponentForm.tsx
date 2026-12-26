@@ -76,10 +76,10 @@ export function ComponentForm({
     <form onSubmit={handleSubmit} className="motolog-card space-y-4 p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-white">
+          <h2 className="text-base font-bold text-[#181914]">
             {editingItem ? "Edit Komponen" : "Tambah Komponen Manual"}
           </h2>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <p className="mt-0.5 text-xs text-[#62645c]">
             Kosongkan interval KM & hari jika hanya ingin mencatat riwayat log.
           </p>
         </div>
@@ -88,7 +88,7 @@ export function ComponentForm({
           <button
             type="button"
             onClick={onCancelEdit}
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#20211d] px-2.5 py-1.5 text-xs text-[#303129] hover:bg-[#e8e5d7]"
           >
             <X className="h-3.5 w-3.5" />
             <span>Batal Edit</span>
@@ -97,7 +97,7 @@ export function ComponentForm({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+        <label className="mb-1.5 block text-xs font-medium text-[#303129]">
           Nama Komponen *
         </label>
         <input
@@ -106,13 +106,13 @@ export function ComponentForm({
           placeholder="Contoh: Oli Mesin, Filter Oli, Rantai"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
+          className="h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] placeholder-zinc-600 outline-none focus:border-[#f2bd16]"
         />
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+          <label className="mb-1.5 block text-xs font-medium text-[#303129]">
             Interval KM (opsional)
           </label>
           <input
@@ -122,12 +122,12 @@ export function ComponentForm({
             placeholder="Misal: 2000"
             value={intervalKm}
             onChange={(e) => setIntervalKm(e.target.value)}
-            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
+            className="motolog-mono h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] placeholder-zinc-600 outline-none focus:border-[#f2bd16]"
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+          <label className="mb-1.5 block text-xs font-medium text-[#303129]">
             Interval Hari (opsional)
           </label>
           <input
@@ -137,14 +137,14 @@ export function ComponentForm({
             placeholder="Misal: 60"
             value={intervalDays}
             onChange={(e) => setIntervalDays(e.target.value)}
-            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
+            className="motolog-mono h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] placeholder-zinc-600 outline-none focus:border-[#f2bd16]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+          <label className="mb-1.5 block text-xs font-medium text-[#303129]">
             KM Terakhir Servis
           </label>
           <input
@@ -153,25 +153,25 @@ export function ComponentForm({
             min={0}
             value={lastServiceKm}
             onChange={(e) => setLastServiceKm(e.target.value)}
-            className="motolog-mono h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white outline-none focus:border-[#64dff0]"
+            className="motolog-mono h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] outline-none focus:border-[#f2bd16]"
           />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+          <label className="mb-1.5 block text-xs font-medium text-[#303129]">
             Tanggal Terakhir Servis
           </label>
           <input
             type="date"
             value={lastServiceDate}
             onChange={(e) => setLastServiceDate(e.target.value)}
-            className="h-11 w-full rounded-xl border border-zinc-800 bg-[#091423] px-3.5 text-sm text-white outline-none focus:border-[#64dff0]"
+            className="h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] outline-none focus:border-[#f2bd16]"
           />
         </div>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-zinc-300">
+        <label className="mb-1.5 block text-xs font-medium text-[#303129]">
           Catatan (opsional)
         </label>
         <textarea
@@ -179,7 +179,7 @@ export function ComponentForm({
           placeholder="Merk, harga, atau nama bengkel"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          className="w-full rounded-xl border border-zinc-800 bg-[#091423] p-3 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#64dff0]"
+          className="w-full rounded-xl border border-[#20211d] bg-[#fffef7] p-3 text-sm text-[#181914] placeholder-zinc-600 outline-none focus:border-[#f2bd16]"
         />
       </div>
 
@@ -187,7 +187,7 @@ export function ComponentForm({
         <button
           type="submit"
           disabled={saving}
-          className="motolog-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#64dff0] px-5 text-sm font-bold text-[#091423] transition hover:bg-[#48c6de] disabled:opacity-50"
+          className="motolog-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e] disabled:opacity-50"
         >
           {editingItem ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4 stroke-[2.5]" />}
           <span>
@@ -203,7 +203,7 @@ export function ComponentForm({
           <button
             type="button"
             onClick={() => onRequestDelete(editingItem)}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 text-xs font-semibold text-red-300 transition hover:bg-red-500/20"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 text-xs font-semibold text-[#b42318] transition hover:bg-red-500/20"
           >
             <Trash2 className="h-4 w-4" />
             <span>Hapus Komponen</span>

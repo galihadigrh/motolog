@@ -73,13 +73,13 @@ export function PwaUpdates() {
     <div className="glass-nav fixed inset-x-5 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl p-3 md:hidden">
       {waitingWorker ? (
         <>
-          <p className="text-sm text-white">Pembaruan MotoLog tersedia.</p>
-          <button onClick={updateApp} className="shrink-0 rounded-xl bg-[#64dff0] px-4 py-2 text-sm font-semibold text-[#080f1c]">Perbarui sekarang</button>
+          <p className="text-sm text-[#181914]">Pembaruan MotoLog tersedia.</p>
+          <button onClick={updateApp} className="shrink-0 rounded-xl bg-[#f2bd16] px-4 py-2 text-sm font-semibold text-[#181914]">Perbarui sekarang</button>
         </>
       ) : installPrompt ? (
         <>
-          <p className="text-sm text-white">Pasang MotoLog di perangkat ini.</p>
-          <button onClick={installApp} className="shrink-0 rounded-xl bg-[#64dff0] px-4 py-2 text-sm font-semibold text-[#080f1c]">Pasang aplikasi</button>
+          <p className="text-sm text-[#181914]">Pasang MotoLog di perangkat ini.</p>
+          <button onClick={installApp} className="shrink-0 rounded-xl bg-[#f2bd16] px-4 py-2 text-sm font-semibold text-[#181914]">Pasang aplikasi</button>
         </>
       ) : null}
     </div>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Plus, Wrench } from "lucide-react";
+import { ChevronDown, Plus, Wrench, ArrowUpRight, ShieldCheck, AlertTriangle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { calculateReminder } from "@/lib/reminders";
 import { ComponentItem, Vehicle } from "@/types/database";
@@ -397,19 +397,19 @@ export default function HomePage() {
       <>
         {showSplash && <WelcomeSplash onFinish={handleFinishSplash} />}
         <section className="motolog-card flex flex-col items-center justify-center border-dashed p-10 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#64dff0]/10 text-[#64dff0]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f2bd16]/10 text-[#087e68]">
             <Wrench className="h-6 w-6" />
           </div>
-          <h1 className="mt-4 text-lg font-bold text-white">
+          <h1 className="mt-4 text-lg font-bold text-[#181914]">
             Belum ada kendaraan terdaftar
           </h1>
-          <p className="mt-1 max-w-sm text-sm text-[#b1c4d6]">
+          <p className="mt-1 max-w-sm text-sm text-[#62645c]">
             Tambahkan motormu dulu untuk mulai memantau jadwal ganti oli dan
             komponen.
           </p>
           <Link
             href="/manage"
-            className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#64dff0] px-5 text-sm font-bold text-[#081626] transition hover:bg-[#48c6de]"
+            className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e]"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             <span>Tambah Motor</span>
@@ -423,50 +423,58 @@ export default function HomePage() {
     <>
       {showSplash && <WelcomeSplash onFinish={handleFinishSplash} />}
 
-      <div className="space-y-6">
+      <div className="space-y-8 lg:space-y-10">
         {errorMsg && (
-          <div className="rounded-2xl border border-[#f87171]/30 bg-[#f87171]/10 px-4 py-3 text-xs text-[#fca5a5]">
+          <div className="rounded-2xl border border-[#f87171]/30 bg-[#f87171]/10 px-4 py-3 text-xs text-[#b42318]">
             {errorMsg}
           </div>
         )}
 
-        {/* Baris pemilih motor rapi di atas tanpa menumpuk konten kartu */}
-        {vehicles.length > 1 && (
-          <div className="flex items-center justify-between gap-3 px-1">
-            <span className="text-xs font-medium text-[#b1c4d6]">
-              Motor aktif ({vehicles.length})
-            </span>
-            <div className="relative max-w-[60%]">
-              <label htmlFor="home-vehicle-select" className="sr-only">
-                Pilih Motor
-              </label>
-              <select
-                id="home-vehicle-select"
-                value={activeVehicle.id}
-                onChange={(e) => handleSelectVehicle(e.target.value)}
-                className="h-11 max-w-full appearance-none rounded-xl border border-[#64dff0]/30 bg-[#081626] pl-3 pr-8 text-xs font-semibold text-white outline-none transition hover:border-[#64dff0] focus:border-[#64dff0]"
-              >
-                {vehicles.map((v) => (
-                  <option key={v.id} value={v.id} className="bg-[#081626]">
-                    {v.name}
-                    {v.plate ? ` (${v.plate})` : ""}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64dff0]" />
+        <section className="space-y-5">
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium tracking-wide text-[#9aa1a8]">Garasimu, ringkas dan terpantau</p>
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#181914] sm:text-3xl">
+                Hai, {activeVehicle.name}
+              </h1>
             </div>
+            {vehicles.length > 1 ? (
+              <div className="relative max-w-[48%]">
+                <label htmlFor="home-vehicle-select" className="sr-only">Pilih Motor</label>
+                <select id="home-vehicle-select" value={activeVehicle.id} onChange={(e) => handleSelectVehicle(e.target.value)} className="h-11 max-w-full appearance-none rounded-xl border border-[#20211d]/15 bg-[#fffef7] pl-3 pr-8 text-xs font-semibold text-[#181914] outline-none transition hover:border-[#f2bd16]/40 focus:border-[#f2bd16]">
+                  {vehicles.map((v) => <option key={v.id} value={v.id} className="bg-[#f1eed8]">{v.name}{v.plate ? ` (${v.plate})` : ""}</option>)}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#087e68]" />
+              </div>
+            ) : <span className="text-xs text-[#9aa1a8]">{activeVehicle.plate ?? "Motor aktif"}</span>}
           </div>
-        )}
 
-        <KmSummaryCard
-          vehicle={activeVehicle}
-          lastSyncedLabel={lastSyncedLabel}
-          isOffline={isOffline}
-          onOpenUpdateKm={() => setShowUpdateKm(true)}
-        />
+          <KmSummaryCard vehicle={activeVehicle} lastSyncedLabel={lastSyncedLabel} isOffline={isOffline} onOpenUpdateKm={() => setShowUpdateKm(true)} />
+        </section>
 
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold tracking-tight">Jadwal servis</h2>
+        <section aria-label="Ringkasan status servis" className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="motolog-card min-w-0 p-3.5 sm:p-4">
+            <div className="flex items-center gap-1.5 text-[#b42318]"><AlertTriangle className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Terlambat</span></div>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.overdue}</p>
+            <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">perlu dicek</p>
+          </div>
+          <div className="motolog-card min-w-0 p-3.5 sm:p-4">
+            <div className="flex items-center gap-1.5 text-[#8b5d00]"><ArrowUpRight className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Waspada</span></div>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.warning}</p>
+            <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">segera servis</p>
+          </div>
+          <div className="motolog-card min-w-0 p-3.5 sm:p-4">
+            <div className="flex items-center gap-1.5 text-[#087e68]"><ShieldCheck className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Aman</span></div>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.safe}</p>
+            <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">terpantau baik</p>
+          </div>
+        </section>
+
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <p className="mb-1 text-xs font-medium uppercase tracking-[0.16em] text-[#9aa1a8]">Berikutnya untuk motormu</p>
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Jadwal servis</h2>
+          </div>
           <Link href="/manage" className="flex min-h-11 items-center gap-1 text-sm text-cyan-200 sm:hidden">
             <Plus size={16} /> Komponen
           </Link>
@@ -479,23 +487,23 @@ export default function HomePage() {
 
         {activeComponents.length === 0 ? (
           <section className="motolog-card flex flex-col items-center justify-center border-dashed p-10 text-center">
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-[#181914]">
               Belum ada komponen tercatat untuk {activeVehicle.name}.
             </p>
-            <p className="mt-1 text-xs text-[#b1c4d6]">
+            <p className="mt-1 text-xs text-[#62645c]">
               Tambahkan komponen manual seperti Oli Mesin, Filter Oli, atau
               Rantai.
             </p>
             <Link
               href="/manage"
-              className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#64dff0] px-5 text-sm font-bold text-[#081626] transition hover:bg-[#48c6de]"
+              className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e]"
             >
               <Plus className="h-4 w-4 stroke-[2.5]" />
               <span>Tambah Komponen</span>
             </Link>
           </section>
         ) : filteredComponents.length === 0 ? (
-          <section className="motolog-card p-8 text-center text-sm text-[#b1c4d6]">
+          <section className="motolog-card p-8 text-center text-sm text-[#62645c]">
             Tidak ada komponen pada status ini.
           </section>
         ) : (

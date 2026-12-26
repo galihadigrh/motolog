@@ -75,8 +75,8 @@ export function DatePillPicker({
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-medium text-zinc-400">{label}</p>
-          <p className="text-xs font-semibold text-zinc-100">
+          <p className="text-xs font-medium text-[#62645c]">{label}</p>
+          <p className="text-xs font-semibold text-[#181914]">
             {formatReadableDate(value || todayIso)}
           </p>
         </div>
@@ -84,7 +84,7 @@ export function DatePillPicker({
         <button
           type="button"
           onClick={() => nativeInputRef.current?.showPicker?.() ?? nativeInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-zinc-300 transition hover:border-[#64dff0]/40 hover:text-[#64dff0]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#20211d]/15 bg-[#fffef7] px-3 py-1.5 text-[11px] font-medium text-[#303129] transition hover:border-[#f2bd16]/40 hover:text-[#087e68]"
         >
           <Calendar className="h-3.5 w-3.5" />
           <span>Pilih tanggal lain</span>
@@ -111,10 +111,10 @@ export function DatePillPicker({
               onClick={() => onChange(day.iso)}
               className={`flex flex-col items-center justify-center rounded-2xl py-2 transition-all duration-200 ease-out ${
                 isActive
-                  ? "scale-105 bg-[#64dff0] text-[#081626] shadow-[0_4px_14px_rgba(52,211,153,0.28)]"
+                  ? "scale-105 bg-[#f2bd16] text-[#181914] shadow-[0_4px_14px_rgba(8,126,104,0.14)]"
                   : day.isToday
-                  ? "border border-[#64dff0]/45 bg-white/[0.04] text-zinc-100 hover:bg-white/[0.08]"
-                  : "border border-white/[0.06] bg-white/[0.02] text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200"
+                  ? "border border-[#f2bd16]/45 bg-[#fffef7] text-[#181914] hover:bg-[#087e68]/10"
+                  : "border border-[#20211d]/10 bg-[#fffef7] text-[#62645c] hover:bg-white/[0.06] hover:text-[#303129]"
               }`}
             >
               <span className="text-[10px] font-medium opacity-80">

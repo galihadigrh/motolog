@@ -1,151 +1,97 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --surface: rgba(18, 27, 42, 0.78);
-  --border-subtle: rgba(220, 232, 255, 0.09);
-  --peacock: #080f1c;
+  color-scheme: light;
+  --canvas: #f5f3e4;
+  --surface: #fffef7;
+  --surface-raised: #f1eed8;
+  --border-subtle: #20211d;
+  --text-primary: #181914;
+  --text-secondary: #62645c;
+  --accent: #f2bd16;
 }
 
-html {
-  background: #080f1c;
-}
+html { background: var(--canvas); }
 
 body {
   min-height: 100dvh;
-  color: #f1f6ff;
-  background:
-    radial-gradient(ellipse at 50% -20%, rgba(80, 117, 164, 0.17), transparent 50%),
-    linear-gradient(180deg, #080f1c 0%, #0a1120 52%, #080f1c 100%);
-  background-attachment: fixed;
-  font-family: system-ui, sans-serif;
+  color: var(--text-primary);
+  background: var(--canvas);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.peacock-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(100, 223, 240, 0.1),
-    rgba(37, 57, 89, 0.42) 52%,
-    rgba(80, 70, 130, 0.28)
-  );
-  border-bottom: 1px solid rgba(220, 232, 255, 0.08);
-  color: white;
-}
-
-.peacock-panel :is(p, span) {
-  color: #effaff;
-}
+h1, h2, h3 { overflow-wrap: anywhere; letter-spacing: -0.025em; }
+button:enabled { cursor: pointer; }
 
 :where(button, a, input, select, textarea):focus-visible {
-  outline: 2px solid #93efff;
+  outline: 3px solid #087e68;
   outline-offset: 3px;
 }
 
-button:enabled { cursor: pointer; }
-h1, h2, h3 { overflow-wrap: anywhere; }
-
-.motolog-morph-in {
-  max-height: 94dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border-color: #25251f;
+  background-color: #fffef7;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
+
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
+  border-color: #087e68;
+  box-shadow: 0 0 0 4px rgba(8, 126, 104, 0.12);
+}
+
+button:enabled:active, a:active { transform: scale(0.98); }
+
+.peacock-panel {
+  background: #eeebd5;
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.peacock-panel :is(p, span) { color: #51534b; }
+
+.motolog-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  box-shadow: 0 3px 0 rgba(24, 25, 20, 0.08);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.motolog-card:hover { border-color: #087e68; }
+
+.glass-nav {
+  border: 1.5px solid #20211d;
+  background: rgba(255, 254, 247, 0.96);
+  box-shadow: 0 8px 24px rgba(24, 25, 20, 0.1);
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  scrollbar-width: none;
+}
+
+.glass-nav::-webkit-scrollbar { display: none; }
+.motolog-glow { box-shadow: 0 3px 0 rgba(24, 25, 20, 0.16); }
+.motolog-mono { font-family: inherit; font-variant-numeric: tabular-nums; }
+
+@keyframes motologMorphIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); border-radius: 28px; }
+  to { opacity: 1; transform: translateY(0) scale(1); border-radius: 24px; }
+}
+
+.motolog-morph-in { max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; animation: motologMorphIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes motologBarFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes motologSplashIn { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes motologGlow { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
+
+.motolog-bar-fill { transform-origin: left; animation: motologBarFill 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.motolog-delete-progress { transform-origin: left; animation: motologBarFill 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
 @media (max-width: 767px) {
   input, textarea, select { font-size: 1rem; }
 }
 
-input:not([type="checkbox"]):not([type="radio"]),
-select,
-textarea {
-  border-color: rgba(220, 232, 255, 0.12);
-  background-color: rgba(8, 15, 28, 0.72);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
-}
-
-input:not([type="checkbox"]):not([type="radio"]):focus,
-select:focus,
-textarea:focus {
-  border-color: rgba(100, 223, 240, 0.7);
-  box-shadow: 0 0 0 4px rgba(100, 223, 240, 0.1);
-}
-
-button:enabled:active,
-a:active {
-  transform: scale(0.98);
-}
-
-.motolog-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.5rem;
-  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.16);
-  backdrop-filter: blur(18px);
-  transition: border-color 200ms ease-out, transform 200ms ease-out,
-    box-shadow 200ms ease-out;
-}
-
-.motolog-card:hover {
-  border-color: rgba(220, 232, 255, 0.16);
-}
-
-.glass-nav {
-  border: 1px solid rgba(220, 232, 255, 0.12);
-  background: rgba(13, 21, 36, 0.76);
-  box-shadow:
-    0 14px 42px rgba(0, 0, 0, 0.28),
-    inset 0 1px rgba(255, 255, 255, 0.055);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  scrollbar-width: none;
-}
-
-.glass-nav::-webkit-scrollbar { display: none; }
-
-.motolog-glow {
-  box-shadow: 0 6px 20px rgba(28, 155, 184, 0.18);
-}
-
-.motolog-mono {
-  font-family: system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Animasi panel morph ringan (opacity + scale + radius) */
-@keyframes motologMorphIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.96);
-    border-radius: 28px;
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    border-radius: 24px;
-  }
-}
-
-.motolog-morph-in {
-  animation: motologMorphIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Animasi progress bar saat load */
-@keyframes motologBarFill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.motolog-bar-fill {
-  transform-origin: left;
-  animation: motologBarFill 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

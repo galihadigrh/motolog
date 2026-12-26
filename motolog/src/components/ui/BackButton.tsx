@@ -12,9 +12,9 @@ export function BackButton({ href = "/", label = "Kembali ke Beranda" }: BackBut
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#0b1210] px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-[#64dff0]/40 hover:text-white"
+      className="inline-flex items-center gap-2 rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 py-2 text-xs font-medium text-[#303129] transition hover:border-[#f2bd16]/40 hover:text-[#181914]"
     >
-      <ArrowLeft className="h-4 w-4 text-[#64dff0]" />
+      <ArrowLeft className="h-4 w-4 text-[#087e68]" />
       <span>{label}</span>
     </Link>
   );

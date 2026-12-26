@@ -27,7 +27,7 @@ export function StatusFilterBar({
     { value: "all", label: "Semua", count: counts.all },
     { value: "overdue", label: "Terlambat", dotColor: "bg-[#f87171]", count: counts.overdue },
     { value: "warning", label: "Waspada", dotColor: "bg-[#fbbf24]", count: counts.warning },
-    { value: "safe", label: "Aman", dotColor: "bg-[#64dff0]", count: counts.safe },
+    { value: "safe", label: "Aman", dotColor: "bg-[#f2bd16]", count: counts.safe },
   ];
 
   if (counts.log_only > 0) {
@@ -48,7 +48,7 @@ export function StatusFilterBar({
     <div className="flex items-center justify-between gap-3">
       <div className="relative flex-1 overflow-x-auto pb-1">
         <div
-          className="relative grid min-w-max rounded-full border border-white/[0.08] bg-white/[0.03] p-1 backdrop-blur-sm"
+          className="relative grid min-w-full rounded-2xl border border-[#20211d]/15 bg-[#f1eed8] p-1 backdrop-blur-sm sm:min-w-max sm:rounded-full"
           style={{
             gridTemplateColumns: `repeat(${chips.length}, minmax(108px, 1fr))`,
           }}
@@ -56,7 +56,7 @@ export function StatusFilterBar({
           {/* Sliding pill */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-1 top-1 rounded-full bg-[#64dff0] shadow-[0_2px_12px_rgba(52,211,153,0.28)] transition-transform duration-200 ease-out"
+            className="pointer-events-none absolute bottom-1 top-1 rounded-xl bg-[#f2bd16] shadow-[0_2px_12px_rgba(8,126,104,0.14)] transition-transform duration-200 ease-out sm:rounded-full"
             style={{
               width: `calc((100% - 0.5rem) / ${chips.length})`,
               left: "0.25rem",
@@ -74,14 +74,14 @@ export function StatusFilterBar({
                 onClick={() => onChange(chip.value)}
                 className={`relative z-10 min-h-11 inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
                   isActive
-                    ? "font-semibold text-[#081626]"
-                    : "text-zinc-400 hover:text-zinc-100"
+                    ? "font-semibold text-[#181914]"
+                    : "text-[#62645c] hover:text-[#181914]"
                 }`}
               >
                 {chip.dotColor && (
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      isActive ? "bg-[#081626]" : chip.dotColor
+                      isActive ? "bg-[#f1eed8]" : chip.dotColor
                     }`}
                   />
                 )}
@@ -97,7 +97,7 @@ export function StatusFilterBar({
 
       <Link
         href="/manage"
-        className="hidden shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-zinc-100 transition hover:border-[#64dff0]/50 hover:text-[#64dff0] sm:inline-flex"
+        className="hidden shrink-0 items-center gap-1.5 rounded-full border border-[#20211d]/15 bg-[#fffef7] px-4 py-2 text-xs font-semibold text-[#181914] transition hover:border-[#f2bd16]/50 hover:text-[#087e68] sm:inline-flex"
       >
         <Plus className="h-4 w-4" />
         <span>Komponen</span>

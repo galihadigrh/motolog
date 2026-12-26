@@ -43,17 +43,17 @@ export function QuickServiceModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-      <div className="motolog-morph-in w-full max-w-md rounded-t-3xl border border-white/10 bg-[#122336] p-5 shadow-2xl sm:rounded-3xl sm:p-6">
+      <div className="motolog-morph-in w-full max-w-md rounded-t-3xl border border-[#20211d]/15 bg-[#fffef7] p-5 shadow-2xl sm:rounded-3xl sm:p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-white">Catat servis</h2>
-            <p className="text-xs font-medium text-[#64dff0]">{component.name} · {currentKm.toLocaleString("id-ID")} km saat ini</p>
+            <h2 className="text-lg font-bold text-[#181914]">Catat servis</h2>
+            <p className="text-xs font-medium text-[#087e68]">{component.name} · {currentKm.toLocaleString("id-ID")} km saat ini</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="rounded-full p-1.5 text-[#b1c4d6] transition hover:bg-white/10 hover:text-white"
+            className="rounded-full p-1.5 text-[#62645c] transition hover:bg-white/10 hover:text-[#181914]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -68,7 +68,7 @@ export function QuickServiceModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#b1c4d6]">
+              <label className="mb-1.5 block text-xs font-medium text-[#62645c]">
                 KM Saat Servis
               </label>
               <input
@@ -78,12 +78,12 @@ export function QuickServiceModal({
                 required
                 value={kmAtService}
                 onChange={(e) => setKmAtService(e.target.value)}
-                className="motolog-mono h-11 w-full rounded-xl border border-white/10 bg-[#081626] px-3 text-sm text-white outline-none focus:border-[#64dff0]"
+                className="motolog-mono h-11 w-full rounded-xl border border-[#20211d]/15 bg-[#f1eed8] px-3 text-sm text-[#181914] outline-none focus:border-[#f2bd16]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#b1c4d6]">
+              <label className="mb-1.5 block text-xs font-medium text-[#62645c]">
                 Biaya Rp (opsional)
               </label>
               <input
@@ -93,13 +93,13 @@ export function QuickServiceModal({
                 placeholder="65000"
                 value={cost}
                 onChange={(e) => setCost(e.target.value)}
-                className="motolog-mono h-11 w-full rounded-xl border border-white/10 bg-[#081626] px-3 text-sm text-white placeholder-white/25 outline-none focus:border-[#64dff0]"
+                className="motolog-mono h-11 w-full rounded-xl border border-[#20211d]/15 bg-[#f1eed8] px-3 text-sm text-[#181914] placeholder-[#85867e] outline-none focus:border-[#f2bd16]"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#b1c4d6]">
+            <label className="mb-1.5 block text-xs font-medium text-[#62645c]">
               Catatan (opsional)
             </label>
             <textarea
@@ -107,14 +107,14 @@ export function QuickServiceModal({
               placeholder="Merk, bengkel, atau catatan kondisi"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#081626] p-3 text-sm text-white placeholder-white/25 outline-none focus:border-[#64dff0]"
+              className="w-full rounded-xl border border-[#20211d]/15 bg-[#f1eed8] p-3 text-sm text-[#181914] placeholder-[#85867e] outline-none focus:border-[#f2bd16]"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="motolog-glow h-12 w-full rounded-2xl bg-[#64dff0] text-sm font-bold text-[#081626] transition hover:bg-[#48c6de] disabled:opacity-50"
+            className="motolog-glow h-12 w-full rounded-2xl bg-[#f2bd16] text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e] disabled:opacity-50"
           >
             {saving ? "Menyimpan..." : "Simpan servis"}
           </button>

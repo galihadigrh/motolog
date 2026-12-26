@@ -12,9 +12,9 @@ export default function MainLayout({
     <div className="flex min-h-dvh flex-col">
       <DesktopNavbar />
 
-      <header className="glass-nav fixed inset-x-3 top-3 z-30 mx-auto flex h-12 max-w-lg items-center justify-between rounded-full px-4 md:hidden">
-        <span className="text-lg font-bold tracking-tight text-white">
-          Moto<span className="text-[#64dff0]">Log</span>
+      <header className="glass-nav fixed inset-x-4 top-[calc(0.75rem+env(safe-area-inset-top))] z-30 mx-auto flex h-12 max-w-md items-center justify-between rounded-2xl px-4 md:hidden">
+        <span className="text-lg font-semibold tracking-tight text-[#181914]">
+          Moto<span className="text-[#087e68]">Log</span>
         </span>
         <LogoutButton compact />
       </header>

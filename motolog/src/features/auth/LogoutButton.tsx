@@ -31,7 +31,7 @@ export function LogoutButton({
       onClick={handleLogout}
       disabled={loading}
       title="Keluar"
-      className={`inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300 transition hover:border-red-500/50 hover:bg-red-500/20 disabled:opacity-50 ${className}`}
+      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#20211d]/20 bg-[#fffef7] px-3 py-2 text-xs font-medium text-[#62645c] transition hover:border-white/20 hover:bg-[#087e68]/10 hover:text-[#181914] disabled:opacity-50 ${className}`}
     >
       <LogOut className="h-4 w-4" />
       {!compact && <span>{loading ? "Keluar..." : "Logout"}</span>}

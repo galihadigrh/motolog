@@ -32,7 +32,7 @@ export function GoogleAuthButton() {
         type="button"
         onClick={handleGoogleLogin}
         disabled={loading}
-        className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-zinc-700 bg-zinc-900/80 px-4 text-sm font-medium text-zinc-100 transition hover:border-[#64dff0]/50 hover:bg-zinc-900 disabled:opacity-60"
+        className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#20211d] bg-[#fffef7]/80 px-4 text-sm font-medium text-[#181914] transition hover:border-[#f2bd16]/50 hover:bg-[#fffef7] disabled:opacity-60"
       >
         <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -43,7 +43,7 @@ export function GoogleAuthButton() {
         <span>{loading ? "Menghubungkan..." : "Masuk dengan Google"}</span>
       </button>
       {error && (
-        <p role="alert" className="mt-2 text-xs text-red-300">
+        <p role="alert" className="mt-2 text-xs text-[#b42318]">
           {error}
         </p>
       )}
