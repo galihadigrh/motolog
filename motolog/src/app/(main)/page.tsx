@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Plus, Wrench } from "lucide-react";
+import { ChevronDown, Plus, Wrench } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { calculateReminder } from "@/lib/reminders";
 import { ComponentItem, Vehicle } from "@/types/database";
@@ -15,12 +15,14 @@ import { ComponentCard } from "@/features/dashboard/ComponentCard";
 import { UpdateKmModal } from "@/features/km-tracker/UpdateKmModal";
 import { QuickServiceModal } from "@/features/service-logs/QuickServiceModal";
 import { Toast, ToastMessage } from "@/components/ui/Toast";
+import { WelcomeSplash } from "@/components/ui/WelcomeSplash";
 
-const CACHE_KEY = "motolog_dashboard_cache_v1";
+const CACHE_KEY = "motolog_dashboard_cache_v3";
+const SELECTED_VEHICLE_KEY = "motolog_selected_vehicle_id";
 
 interface CachedDashboard {
-  vehicle: Vehicle | null;
-  components: ComponentItem[];
+  vehicles: Vehicle[];
+  componentsByVehicle: Record<string, ComponentItem[]>;
   syncedAt: string;
 }
 
@@ -37,8 +39,19 @@ function formatSyncedLabel(isoString: string): string {
 export default function HomePage() {
   const supabase = useMemo(() => createClient(), []);
 
-  const [vehicle, setVehicle] = useState<Vehicle | null>(null);
-  const [components, setComponents] = useState<ComponentItem[]>([]);
+  const [showSplash, setShowSplash] = useState(true);
+
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
+    null
+  );
+  const selectedVehicleIdRef = useRef<string | null>(null);
+  selectedVehicleIdRef.current = selectedVehicleId;
+
+  const [componentsByVehicle, setComponentsByVehicle] = useState<
+    Record<string, ComponentItem[]>
+  >({});
+
   const [loading, setLoading] = useState(true);
   const [isOffline, setIsOffline] = useState(false);
   const [lastSyncedLabel, setLastSyncedLabel] = useState("Belum disinkronkan");
@@ -53,6 +66,10 @@ export default function HomePage() {
 
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
+  const handleFinishSplash = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
   const showToast = useCallback(
     (text: string, type: "success" | "error" = "success") => {
       setToast({ id: String(Date.now()), text, type });
@@ -60,12 +77,27 @@ export default function HomePage() {
     []
   );
 
+  const persistSelectedVehicle = useCallback((id: string | null) => {
+    try {
+      if (id) {
+        localStorage.setItem(SELECTED_VEHICLE_KEY, id);
+      } else {
+        localStorage.removeItem(SELECTED_VEHICLE_KEY);
+      }
+    } catch {
+      // Abaikan jika storage diblokir
+    }
+  }, []);
+
   const saveCache = useCallback(
-    (nextVehicle: Vehicle | null, nextComponents: ComponentItem[]) => {
+    (
+      nextVehicles: Vehicle[],
+      nextComponentsMap: Record<string, ComponentItem[]>
+    ) => {
       const syncedAt = new Date().toISOString();
       const payload: CachedDashboard = {
-        vehicle: nextVehicle,
-        components: nextComponents,
+        vehicles: nextVehicles,
+        componentsByVehicle: nextComponentsMap,
         syncedAt,
       };
       try {
@@ -90,46 +122,85 @@ export default function HomePage() {
         return;
       }
 
-      const { data: vehicles, error: vehicleErr } = await supabase
+      const { data: vehicleRows, error: vehicleErr } = await supabase
         .from("vehicles")
         .select("*")
-        .order("created_at", { ascending: true })
-        .limit(1);
+        .order("created_at", { ascending: true });
 
       if (vehicleErr) throw vehicleErr;
 
-      const activeVehicle = (vehicles?.[0] as Vehicle | undefined) ?? null;
-      setVehicle(activeVehicle);
+      const allVehicles = (vehicleRows as Vehicle[]) ?? [];
+      setVehicles(allVehicles);
 
-      if (!activeVehicle) {
-        setComponents([]);
-        saveCache(null, []);
+      if (allVehicles.length === 0) {
+        setSelectedVehicleId(null);
+        persistSelectedVehicle(null);
+        setComponentsByVehicle({});
+        saveCache([], {});
         setIsOffline(false);
         setLoading(false);
         return;
       }
 
+      const vehicleIds = allVehicles.map((v) => v.id);
       const { data: compRows, error: compErr } = await supabase
         .from("components")
         .select("*")
-        .eq("vehicle_id", activeVehicle.id)
+        .in("vehicle_id", vehicleIds)
         .is("deleted_at", null)
         .order("created_at", { ascending: false });
 
       if (compErr) throw compErr;
 
-      const activeComponents = (compRows as ComponentItem[]) ?? [];
-      setComponents(activeComponents);
-      saveCache(activeVehicle, activeComponents);
+      const grouped: Record<string, ComponentItem[]> = {};
+      for (const v of allVehicles) {
+        grouped[v.id] = [];
+      }
+      for (const row of (compRows as ComponentItem[]) ?? []) {
+        if (!grouped[row.vehicle_id]) grouped[row.vehicle_id] = [];
+        grouped[row.vehicle_id].push(row);
+      }
+
+      let savedId: string | null = null;
+      try {
+        savedId = localStorage.getItem(SELECTED_VEHICLE_KEY);
+      } catch {
+        savedId = null;
+      }
+
+      const preferredId = selectedVehicleIdRef.current ?? savedId;
+      const nextSelectedId =
+        preferredId && allVehicles.some((v) => v.id === preferredId)
+          ? preferredId
+          : allVehicles[0].id;
+
+      setComponentsByVehicle(grouped);
+      setSelectedVehicleId(nextSelectedId);
+      persistSelectedVehicle(nextSelectedId);
+      saveCache(allVehicles, grouped);
       setIsOffline(false);
     } catch {
-      // Fallback ke data cache lokal saat offline / gagal fetch
       try {
         const raw = localStorage.getItem(CACHE_KEY);
         if (raw) {
           const cached = JSON.parse(raw) as CachedDashboard;
-          setVehicle(cached.vehicle);
-          setComponents(cached.components);
+          const cachedVehicles = cached.vehicles ?? [];
+          setVehicles(cachedVehicles);
+          setComponentsByVehicle(cached.componentsByVehicle ?? {});
+
+          let savedId: string | null = null;
+          try {
+            savedId = localStorage.getItem(SELECTED_VEHICLE_KEY);
+          } catch {
+            savedId = null;
+          }
+
+          const fallbackId =
+            savedId && cachedVehicles.some((v) => v.id === savedId)
+              ? savedId
+              : cachedVehicles[0]?.id ?? null;
+
+          setSelectedVehicleId(fallbackId);
           setLastSyncedLabel(formatSyncedLabel(cached.syncedAt));
           setIsOffline(true);
         } else {
@@ -141,22 +212,38 @@ export default function HomePage() {
     } finally {
       setLoading(false);
     }
-  }, [supabase, saveCache]);
+  }, [supabase, saveCache, persistSelectedVehicle]);
 
   useEffect(() => {
     loadDashboard();
   }, [loadDashboard]);
 
-  // Hitung status reminder untuk semua komponen aktif
+  const activeVehicle = useMemo(() => {
+    if (vehicles.length === 0) return null;
+    return (
+      vehicles.find((v) => v.id === selectedVehicleId) ?? vehicles[0] ?? null
+    );
+  }, [vehicles, selectedVehicleId]);
+
+  const activeComponents = useMemo(() => {
+    if (!activeVehicle) return [];
+    return componentsByVehicle[activeVehicle.id] ?? [];
+  }, [activeVehicle, componentsByVehicle]);
+
+  const handleSelectVehicle = (nextId: string) => {
+    setSelectedVehicleId(nextId);
+    persistSelectedVehicle(nextId);
+    setActiveFilter("all");
+  };
+
   const enrichedComponents = useMemo(() => {
-    const currentKm = vehicle?.current_km ?? 0;
-    return components.map((component) => ({
+    const currentKm = activeVehicle?.current_km ?? 0;
+    return activeComponents.map((component) => ({
       component,
       reminder: calculateReminder(component, currentKm),
     }));
-  }, [components, vehicle]);
+  }, [activeComponents, activeVehicle]);
 
-  // Hitung jumlah per status untuk filter chip
   const counts = useMemo(() => {
     const result = { all: 0, overdue: 0, warning: 0, safe: 0, log_only: 0 };
     for (const item of enrichedComponents) {
@@ -166,7 +253,6 @@ export default function HomePage() {
     return result;
   }, [enrichedComponents]);
 
-  // Filter daftar sesuai chip aktif
   const filteredComponents = useMemo(() => {
     const list =
       activeFilter === "all"
@@ -175,7 +261,6 @@ export default function HomePage() {
             (item) => item.reminder.status === activeFilter
           );
 
-    // Urutkan yang paling kritis (overdue -> warning -> safe -> log_only)
     const order = { overdue: 0, warning: 1, safe: 2, log_only: 3 };
     return [...list].sort(
       (a, b) => order[a.reminder.status] - order[b.reminder.status]
@@ -183,28 +268,31 @@ export default function HomePage() {
   }, [enrichedComponents, activeFilter]);
 
   const maxLastServiceKm = useMemo(() => {
-    return components.reduce(
+    return activeComponents.reduce(
       (max, c) =>
         c.last_service_km && c.last_service_km > max ? c.last_service_km : max,
       0
     );
-  }, [components]);
+  }, [activeComponents]);
 
   const handleSaveKm = async (newTotalKm: number) => {
-    if (!vehicle) return;
+    if (!activeVehicle) return;
     setSavingKm(true);
     setErrorMsg(null);
     try {
       const { error } = await supabase
         .from("vehicles")
         .update({ current_km: newTotalKm })
-        .eq("id", vehicle.id);
+        .eq("id", activeVehicle.id);
 
       if (error) throw error;
 
-      const updatedVehicle = { ...vehicle, current_km: newTotalKm };
-      setVehicle(updatedVehicle);
-      saveCache(updatedVehicle, components);
+      const updatedVehicle = { ...activeVehicle, current_km: newTotalKm };
+      const nextVehicles = vehicles.map((v) =>
+        v.id === activeVehicle.id ? updatedVehicle : v
+      );
+      setVehicles(nextVehicles);
+      saveCache(nextVehicles, componentsByVehicle);
       setShowUpdateKm(false);
       showToast(`Total KM diperbarui ke ${newTotalKm.toLocaleString("id-ID")} km`);
     } catch {
@@ -220,12 +308,11 @@ export default function HomePage() {
     cost: number | null;
     note: string | null;
   }) => {
-    if (!serviceTarget || !vehicle) return;
+    if (!serviceTarget || !activeVehicle) return;
     setSavingService(true);
     setErrorMsg(null);
 
     try {
-      // 1. Tambah baris baru ke service_logs
       const { error: logErr } = await supabase.from("service_logs").insert({
         component_id: serviceTarget.id,
         km_at_service: payload.kmAtService,
@@ -235,7 +322,6 @@ export default function HomePage() {
       });
       if (logErr) throw logErr;
 
-      // 2. Reset last_service_km & last_service_date pada komponen
       const { error: compErr } = await supabase
         .from("components")
         .update({
@@ -245,19 +331,22 @@ export default function HomePage() {
         .eq("id", serviceTarget.id);
       if (compErr) throw compErr;
 
-      // 3. Jika KM servis lebih besar dari odometer saat ini, ikut naikkan current_km
-      let nextVehicle = vehicle;
-      if (payload.kmAtService > vehicle.current_km) {
+      let nextVehicles = vehicles;
+      if (payload.kmAtService > activeVehicle.current_km) {
         const { error: vehErr } = await supabase
           .from("vehicles")
           .update({ current_km: payload.kmAtService })
-          .eq("id", vehicle.id);
+          .eq("id", activeVehicle.id);
         if (vehErr) throw vehErr;
-        nextVehicle = { ...vehicle, current_km: payload.kmAtService };
-        setVehicle(nextVehicle);
+        nextVehicles = vehicles.map((v) =>
+          v.id === activeVehicle.id
+            ? { ...v, current_km: payload.kmAtService }
+            : v
+        );
+        setVehicles(nextVehicles);
       }
 
-      const nextComponents = components.map((c) =>
+      const nextVehicleComponents = activeComponents.map((c) =>
         c.id === serviceTarget.id
           ? {
               ...c,
@@ -266,8 +355,13 @@ export default function HomePage() {
             }
           : c
       );
-      setComponents(nextComponents);
-      saveCache(nextVehicle, nextComponents);
+
+      const nextMap = {
+        ...componentsByVehicle,
+        [activeVehicle.id]: nextVehicleComponents,
+      };
+      setComponentsByVehicle(nextMap);
+      saveCache(nextVehicles, nextMap);
 
       const nextKmText = serviceTarget.interval_km
         ? ` • sisa ${serviceTarget.interval_km.toLocaleString("id-ID")} km`
@@ -285,125 +379,163 @@ export default function HomePage() {
 
   if (loading) {
     return (
-      <div className="space-y-4">
-        <div className="motolog-card h-28 animate-pulse" />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="motolog-card h-40 animate-pulse" />
-          <div className="motolog-card h-40 animate-pulse" />
+      <>
+        {showSplash && <WelcomeSplash onFinish={handleFinishSplash} />}
+        <div className="space-y-4">
+          <div className="motolog-card h-28 animate-pulse" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="motolog-card h-40 animate-pulse" />
+            <div className="motolog-card h-40 animate-pulse" />
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
-  // Empty state jika user belum menambahkan kendaraan
-  if (!vehicle) {
+  if (!activeVehicle) {
     return (
-      <section className="motolog-card flex flex-col items-center justify-center border-dashed p-10 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#34d399]/10 text-[#34d399]">
-          <Wrench className="h-6 w-6" />
-        </div>
-        <h1 className="mt-4 text-lg font-bold text-white">
-          Belum ada kendaraan terdaftar
-        </h1>
-        <p className="mt-1 max-w-sm text-sm text-[#86a89b]">
-          Tambahkan motormu dulu untuk mulai memantau jadwal ganti oli dan
-          komponen.
-        </p>
-        <Link
-          href="/manage"
-          className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#34d399] px-5 text-sm font-bold text-[#0b1512] transition hover:bg-[#10b981]"
-        >
-          <Plus className="h-4 w-4 stroke-[2.5]" />
-          <span>Tambah Kendaraan</span>
-        </Link>
-      </section>
-    );
-  }
-
-  return (
-    <div className="space-y-6">
-      {errorMsg && (
-        <div className="rounded-2xl border border-[#f87171]/30 bg-[#f87171]/10 px-4 py-3 text-xs text-[#fca5a5]">
-          {errorMsg}
-        </div>
-      )}
-
-      <KmSummaryCard
-        vehicle={vehicle}
-        lastSyncedLabel={lastSyncedLabel}
-        isOffline={isOffline}
-        onOpenUpdateKm={() => setShowUpdateKm(true)}
-      />
-
-      <StatusFilterBar
-        activeFilter={activeFilter}
-        counts={counts}
-        onChange={setActiveFilter}
-      />
-
-      {components.length === 0 ? (
+      <>
+        {showSplash && <WelcomeSplash onFinish={handleFinishSplash} />}
         <section className="motolog-card flex flex-col items-center justify-center border-dashed p-10 text-center">
-          <p className="text-sm font-medium text-white">
-            Belum ada komponen tercatat.
-          </p>
-          <p className="mt-1 text-xs text-[#86a89b]">
-            Tambahkan komponen manual seperti Oli Mesin, Filter Oli, atau Rantai.
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#34d399]/10 text-[#34d399]">
+            <Wrench className="h-6 w-6" />
+          </div>
+          <h1 className="mt-4 text-lg font-bold text-white">
+            Belum ada kendaraan terdaftar
+          </h1>
+          <p className="mt-1 max-w-sm text-sm text-[#86a89b]">
+            Tambahkan motormu dulu untuk mulai memantau jadwal ganti oli dan
+            komponen.
           </p>
           <Link
             href="/manage"
             className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#34d399] px-5 text-sm font-bold text-[#0b1512] transition hover:bg-[#10b981]"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
-            <span>Tambah Komponen</span>
+            <span>Tambah Motor</span>
           </Link>
         </section>
-      ) : filteredComponents.length === 0 ? (
-        <section className="motolog-card p-8 text-center text-sm text-[#86a89b]">
-          Tidak ada komponen pada status ini.
-        </section>
-      ) : (
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredComponents.map(({ component, reminder }) => (
-            <ComponentCard
-              key={component.id}
-              component={component}
-              reminder={reminder}
-              onQuickService={setServiceTarget}
-            />
-          ))}
-        </section>
-      )}
+      </>
+    );
+  }
 
-      {/* FAB khusus mobile */}
-      <Link
-        href="/manage"
-        aria-label="Tambah Komponen"
-        className="motolog-glow fixed bottom-20 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#34d399] text-[#0b1512] transition hover:bg-[#10b981] sm:hidden"
-      >
-        <Plus className="h-6 w-6 stroke-[2.5]" />
-      </Link>
+  return (
+    <>
+      {showSplash && <WelcomeSplash onFinish={handleFinishSplash} />}
 
-      {showUpdateKm && (
-        <UpdateKmModal
-          currentKm={vehicle.current_km}
-          maxLastServiceKm={maxLastServiceKm}
-          saving={savingKm}
-          onClose={() => setShowUpdateKm(false)}
-          onSave={handleSaveKm}
+      <div className="space-y-6">
+        {errorMsg && (
+          <div className="rounded-2xl border border-[#f87171]/30 bg-[#f87171]/10 px-4 py-3 text-xs text-[#fca5a5]">
+            {errorMsg}
+          </div>
+        )}
+
+        {/* Baris pemilih motor rapi di atas tanpa menumpuk konten kartu */}
+        {vehicles.length > 1 && (
+          <div className="flex items-center justify-between gap-3 px-1">
+            <span className="text-xs font-medium text-[#86a89b]">
+              Motor aktif ({vehicles.length})
+            </span>
+            <div className="relative">
+              <label htmlFor="home-vehicle-select" className="sr-only">
+                Pilih Motor
+              </label>
+              <select
+                id="home-vehicle-select"
+                value={activeVehicle.id}
+                onChange={(e) => handleSelectVehicle(e.target.value)}
+                className="h-9 appearance-none rounded-xl border border-[#34d399]/30 bg-[#0b1512] pl-3 pr-8 text-xs font-semibold text-white outline-none transition hover:border-[#34d399] focus:border-[#34d399]"
+              >
+                {vehicles.map((v) => (
+                  <option key={v.id} value={v.id} className="bg-[#0b1512]">
+                    {v.name}
+                    {v.plate ? ` (${v.plate})` : ""}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#34d399]" />
+            </div>
+          </div>
+        )}
+
+        <KmSummaryCard
+          vehicle={activeVehicle}
+          lastSyncedLabel={lastSyncedLabel}
+          isOffline={isOffline}
+          onOpenUpdateKm={() => setShowUpdateKm(true)}
         />
-      )}
 
-      {serviceTarget && (
-        <QuickServiceModal
-          component={serviceTarget}
-          currentKm={vehicle.current_km}
-          saving={savingService}
-          onClose={() => setServiceTarget(null)}
-          onSave={handleQuickService}
+        <StatusFilterBar
+          activeFilter={activeFilter}
+          counts={counts}
+          onChange={setActiveFilter}
         />
-      )}
 
-      <Toast toast={toast} onDismiss={() => setToast(null)} />
-    </div>
+        {activeComponents.length === 0 ? (
+          <section className="motolog-card flex flex-col items-center justify-center border-dashed p-10 text-center">
+            <p className="text-sm font-medium text-white">
+              Belum ada komponen tercatat untuk {activeVehicle.name}.
+            </p>
+            <p className="mt-1 text-xs text-[#86a89b]">
+              Tambahkan komponen manual seperti Oli Mesin, Filter Oli, atau
+              Rantai.
+            </p>
+            <Link
+              href="/manage"
+              className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#34d399] px-5 text-sm font-bold text-[#0b1512] transition hover:bg-[#10b981]"
+            >
+              <Plus className="h-4 w-4 stroke-[2.5]" />
+              <span>Tambah Komponen</span>
+            </Link>
+          </section>
+        ) : filteredComponents.length === 0 ? (
+          <section className="motolog-card p-8 text-center text-sm text-[#86a89b]">
+            Tidak ada komponen pada status ini.
+          </section>
+        ) : (
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredComponents.map(({ component, reminder }) => (
+              <ComponentCard
+                key={component.id}
+                component={component}
+                reminder={reminder}
+                onQuickService={setServiceTarget}
+              />
+            ))}
+          </section>
+        )}
+
+        {/* FAB khusus mobile */}
+        <Link
+          href="/manage"
+          aria-label="Kelola Motor & Komponen"
+          className="motolog-glow fixed bottom-20 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#34d399] text-[#0b1512] transition hover:bg-[#10b981] sm:hidden"
+        >
+          <Plus className="h-6 w-6 stroke-[2.5]" />
+        </Link>
+
+        {showUpdateKm && (
+          <UpdateKmModal
+            currentKm={activeVehicle.current_km}
+            maxLastServiceKm={maxLastServiceKm}
+            saving={savingKm}
+            onClose={() => setShowUpdateKm(false)}
+            onSave={handleSaveKm}
+          />
+        )}
+
+        {serviceTarget && (
+          <QuickServiceModal
+            component={serviceTarget}
+            currentKm={activeVehicle.current_km}
+            saving={savingService}
+            onClose={() => setServiceTarget(null)}
+            onSave={handleQuickService}
+          />
+        )}
+
+        <Toast toast={toast} onDismiss={() => setToast(null)} />
+      </div>
+    </>
   );
 }

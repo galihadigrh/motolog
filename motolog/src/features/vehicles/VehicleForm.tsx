@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Save } from "lucide-react";
+import { Plus, Save, X } from "lucide-react";
 import { Vehicle } from "@/types/database";
 
 interface VehicleFormProps {
-  vehicle: Vehicle | null;
+  vehicle?: Vehicle | null;
   saving: boolean;
+  onCancel?: () => void;
   onSave: (payload: {
     name: string;
     plate: string | null;
@@ -14,7 +15,12 @@ interface VehicleFormProps {
   }) => Promise<void>;
 }
 
-export function VehicleForm({ vehicle, saving, onSave }: VehicleFormProps) {
+export function VehicleForm({
+  vehicle = null,
+  saving,
+  onCancel,
+  onSave,
+}: VehicleFormProps) {
   const [name, setName] = useState(vehicle?.name ?? "");
   const [plate, setPlate] = useState(vehicle?.plate ?? "");
   const [currentKm, setCurrentKm] = useState(String(vehicle?.current_km ?? 0));
@@ -25,6 +31,8 @@ export function VehicleForm({ vehicle, saving, onSave }: VehicleFormProps) {
     setCurrentKm(String(vehicle?.current_km ?? 0));
   }, [vehicle]);
 
+  const isEditing = Boolean(vehicle);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
@@ -33,17 +41,38 @@ export function VehicleForm({ vehicle, saving, onSave }: VehicleFormProps) {
       plate: plate.trim() || null,
       current_km: Math.max(0, Number(currentKm) || 0),
     });
+
+    if (!isEditing) {
+      setName("");
+      setPlate("");
+      setCurrentKm("0");
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="motolog-card space-y-4 p-5 sm:p-6">
-      <div>
-        <h2 className="text-base font-bold text-white">
-          {vehicle ? "Data Kendaraan" : "Tambah Kendaraan Baru"}
-        </h2>
-        <p className="mt-0.5 text-xs text-zinc-400">
-          Atur nama motor, plat nomor, dan total jarak tempuh saat ini.
-        </p>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 className="text-base font-bold text-white">
+            {isEditing ? `Edit Motor: ${vehicle?.name}` : "Tambah Motor"}
+          </h2>
+          <p className="mt-0.5 text-xs text-zinc-400">
+            {isEditing
+              ? "Perbarui nama, plat nomor, atau odometer motor yang dipilih."
+              : "Tambahkan motor baru ke daftar garasimu."}
+          </p>
+        </div>
+
+        {isEditing && onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/10 bg-[#050a08] px-2.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>Batal</span>
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -54,7 +83,7 @@ export function VehicleForm({ vehicle, saving, onSave }: VehicleFormProps) {
           <input
             type="text"
             required
-            placeholder="Contoh: Yamaha Vixion"
+            placeholder="Contoh: Yamaha Vixion 2019"
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="h-11 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#00ff88]"
@@ -67,7 +96,7 @@ export function VehicleForm({ vehicle, saving, onSave }: VehicleFormProps) {
           </label>
           <input
             type="text"
-            placeholder="AG 1234 XY"
+            placeholder="AG 2581 EAI"
             value={plate}
             onChange={(e) => setPlate(e.target.value.toUpperCase())}
             className="h-11 w-full rounded-xl border border-zinc-800 bg-[#050a08] px-3.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#00ff88]"
@@ -96,8 +125,18 @@ export function VehicleForm({ vehicle, saving, onSave }: VehicleFormProps) {
           disabled={saving}
           className="motolog-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#00ff88] px-5 text-sm font-bold text-[#050505] transition hover:bg-[#10b981] disabled:opacity-50"
         >
-          <Save className="h-4 w-4" />
-          <span>{saving ? "Menyimpan..." : vehicle ? "Simpan Kendaraan" : "Buat Kendaraan"}</span>
+          {isEditing ? (
+            <Save className="h-4 w-4" />
+          ) : (
+            <Plus className="h-4 w-4 stroke-[2.5]" />
+          )}
+          <span>
+            {saving
+              ? "Menyimpan..."
+              : isEditing
+                ? "Simpan Perubahan"
+                : "Tambah Motor"}
+          </span>
         </button>
       </div>
     </form>

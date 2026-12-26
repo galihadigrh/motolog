@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Download, Pencil, Trash2 } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronRight,
+  Download,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { downloadJsonBackup } from "@/lib/exportJson";
 import { ComponentItem, ServiceLog, Vehicle } from "@/types/database";
@@ -16,17 +22,32 @@ import {
 export default function ManagePage() {
   const supabase = useMemo(() => createClient(), []);
 
-  const [vehicle, setVehicle] = useState<Vehicle | null>(null);
-  const [components, setComponents] = useState<ComponentItem[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [componentsByVehicle, setComponentsByVehicle] = useState<
+    Record<string, ComponentItem[]>
+  >({});
+  const [expandedVehicles, setExpandedVehicles] = useState<
+    Record<string, boolean>
+  >({});
+
   const [loading, setLoading] = useState(true);
   const [savingVehicle, setSavingVehicle] = useState(false);
+  const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null);
+  const [deleteVehicleTarget, setDeleteVehicleTarget] =
+    useState<Vehicle | null>(null);
+  const [deletingVehicle, setDeletingVehicle] = useState(false);
+
+  const [activeComponentVehicleId, setActiveComponentVehicleId] = useState<
+    string | null
+  >(null);
   const [savingComponent, setSavingComponent] = useState(false);
+  const [editingComponent, setEditingComponent] =
+    useState<ComponentItem | null>(null);
+  const [deleteComponentTarget, setDeleteComponentTarget] =
+    useState<ComponentItem | null>(null);
+  const [deletingComponent, setDeletingComponent] = useState(false);
+
   const [exporting, setExporting] = useState(false);
-
-  const [editingItem, setEditingItem] = useState<ComponentItem | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<ComponentItem | null>(null);
-  const [deleting, setDeleting] = useState(false);
-
   const [feedback, setFeedback] = useState<{
     type: "ok" | "err";
     text: string;
@@ -35,41 +56,68 @@ export default function ManagePage() {
   const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const { data: vehicles, error: vErr } = await supabase
+      const { data: vehicleRows, error: vErr } = await supabase
         .from("vehicles")
         .select("*")
-        .order("created_at", { ascending: true })
-        .limit(1);
+        .order("created_at", { ascending: true });
 
       if (vErr) throw vErr;
-      const activeVehicle = (vehicles?.[0] as Vehicle | undefined) ?? null;
-      setVehicle(activeVehicle);
+      const allVehicles = (vehicleRows as Vehicle[]) ?? [];
+      setVehicles(allVehicles);
 
-      if (!activeVehicle) {
-        setComponents([]);
+      if (allVehicles.length === 0) {
+        setComponentsByVehicle({});
+        setActiveComponentVehicleId(null);
+        setLoading(false);
         return;
       }
 
+      const vehicleIds = allVehicles.map((v) => v.id);
       const { data: compRows, error: cErr } = await supabase
         .from("components")
         .select("*")
-        .eq("vehicle_id", activeVehicle.id)
+        .in("vehicle_id", vehicleIds)
         .is("deleted_at", null)
         .order("created_at", { ascending: false });
 
       if (cErr) throw cErr;
-      setComponents((compRows as ComponentItem[]) ?? []);
+
+      const grouped: Record<string, ComponentItem[]> = {};
+      const nextExpanded: Record<string, boolean> = {};
+      for (const v of allVehicles) {
+        grouped[v.id] = [];
+        nextExpanded[v.id] = expandedVehicles[v.id] ?? true;
+      }
+      for (const row of (compRows as ComponentItem[]) ?? []) {
+        if (!grouped[row.vehicle_id]) grouped[row.vehicle_id] = [];
+        grouped[row.vehicle_id].push(row);
+      }
+
+      setComponentsByVehicle(grouped);
+      setExpandedVehicles(nextExpanded);
+      setActiveComponentVehicleId((prev) =>
+        prev && allVehicles.some((v) => v.id === prev) ? prev : allVehicles[0].id
+      );
     } catch {
       setFeedback({ type: "err", text: "Gagal memuat data. Cek koneksimu." });
     } finally {
       setLoading(false);
     }
-  }, [supabase]);
+  }, [supabase, expandedVehicles]);
 
   useEffect(() => {
     loadData();
-  }, [loadData]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [supabase]);
 
+  const toggleVehicleBranch = (vehicleId: string) => {
+    setExpandedVehicles((prev) => ({
+      ...prev,
+      [vehicleId]: !(prev[vehicleId] ?? true),
+    }));
+  };
+
+  // Tambah motor baru (form utama) atau simpan edit motor
   const handleSaveVehicle = async (payload: {
     name: string;
     plate: string | null;
@@ -78,68 +126,147 @@ export default function ManagePage() {
     setSavingVehicle(true);
     setFeedback(null);
     try {
-      if (vehicle) {
+      const {
+        data: { user },
+        error: authErr,
+      } = await supabase.auth.getUser();
+
+      if (authErr || !user) {
+        setFeedback({
+          type: "err",
+          text: "Sesi login tidak ditemukan. Silakan login ulang dulu.",
+        });
+        return;
+      }
+
+      if (editingVehicle) {
         const { data, error } = await supabase
           .from("vehicles")
           .update(payload)
-          .eq("id", vehicle.id)
+          .eq("id", editingVehicle.id)
           .select("*")
           .single();
         if (error) throw error;
-        setVehicle(data as Vehicle);
-        setFeedback({ type: "ok", text: "Data kendaraan berhasil diperbarui." });
+
+        const updated = data as Vehicle;
+        setVehicles((prev) =>
+          prev.map((v) => (v.id === updated.id ? updated : v))
+        );
+        setEditingVehicle(null);
+        setFeedback({ type: "ok", text: "Data motor berhasil diperbarui." });
       } else {
         const { data, error } = await supabase
           .from("vehicles")
-          .insert(payload)
+          .insert({
+            ...payload,
+            user_id: user.id,
+          })
           .select("*")
           .single();
         if (error) throw error;
-        setVehicle(data as Vehicle);
-        setFeedback({ type: "ok", text: "Kendaraan berhasil ditambahkan." });
+
+        const created = data as Vehicle;
+        setVehicles((prev) => [...prev, created]);
+        setComponentsByVehicle((prev) => ({ ...prev, [created.id]: [] }));
+        setExpandedVehicles((prev) => ({ ...prev, [created.id]: true }));
+        setActiveComponentVehicleId(created.id);
+        setFeedback({ type: "ok", text: "Motor baru berhasil ditambahkan." });
       }
     } catch {
-      setFeedback({ type: "err", text: "Gagal menyimpan data kendaraan." });
+      setFeedback({ type: "err", text: "Gagal menyimpan data motor." });
     } finally {
       setSavingVehicle(false);
     }
   };
 
+  const handleConfirmDeleteVehicle = async () => {
+    if (!deleteVehicleTarget) return;
+    setDeletingVehicle(true);
+    setFeedback(null);
+    try {
+      const { error } = await supabase
+        .from("vehicles")
+        .delete()
+        .eq("id", deleteVehicleTarget.id);
+      if (error) throw error;
+
+      const remaining = vehicles.filter((v) => v.id !== deleteVehicleTarget.id);
+      setVehicles(remaining);
+      setComponentsByVehicle((prev) => {
+        const copy = { ...prev };
+        delete copy[deleteVehicleTarget.id];
+        return copy;
+      });
+      if (editingVehicle?.id === deleteVehicleTarget.id) {
+        setEditingVehicle(null);
+      }
+      if (activeComponentVehicleId === deleteVehicleTarget.id) {
+        setActiveComponentVehicleId(remaining[0]?.id ?? null);
+        setEditingComponent(null);
+      }
+      setDeleteVehicleTarget(null);
+      setFeedback({ type: "ok", text: "Motor berhasil dihapus." });
+    } catch {
+      setFeedback({ type: "err", text: "Gagal menghapus motor." });
+    } finally {
+      setDeletingVehicle(false);
+    }
+  };
+
+  const activeComponentVehicle = useMemo(() => {
+    if (vehicles.length === 0) return null;
+    return (
+      vehicles.find((v) => v.id === activeComponentVehicleId) ?? vehicles[0]
+    );
+  }, [vehicles, activeComponentVehicleId]);
+
   const handleSaveComponent = async (payload: ComponentFormPayload) => {
-    if (!vehicle) return;
+    const targetVehicleId = editingComponent?.vehicle_id ?? activeComponentVehicle?.id;
+    if (!targetVehicleId) return;
+
     setSavingComponent(true);
     setFeedback(null);
 
     try {
-      if (editingItem) {
+      if (editingComponent) {
         const { data, error } = await supabase
           .from("components")
           .update(payload)
-          .eq("id", editingItem.id)
+          .eq("id", editingComponent.id)
           .select("*")
           .single();
         if (error) throw error;
 
-        setComponents((prev) =>
-          prev.map((item) =>
-            item.id === editingItem.id ? (data as ComponentItem) : item
-          )
-        );
-        setEditingItem(null);
+        const updatedComp = data as ComponentItem;
+        setComponentsByVehicle((prev) => ({
+          ...prev,
+          [updatedComp.vehicle_id]: (prev[updatedComp.vehicle_id] ?? []).map(
+            (item) => (item.id === updatedComp.id ? updatedComp : item)
+          ),
+        }));
+        setEditingComponent(null);
         setFeedback({ type: "ok", text: "Komponen berhasil diperbarui." });
       } else {
         const { data, error } = await supabase
           .from("components")
           .insert({
             ...payload,
-            vehicle_id: vehicle.id,
+            vehicle_id: targetVehicleId,
           })
           .select("*")
           .single();
         if (error) throw error;
 
-        setComponents((prev) => [data as ComponentItem, ...prev]);
-        setFeedback({ type: "ok", text: "Komponen baru berhasil ditambahkan." });
+        const createdComp = data as ComponentItem;
+        setComponentsByVehicle((prev) => ({
+          ...prev,
+          [targetVehicleId]: [createdComp, ...(prev[targetVehicleId] ?? [])],
+        }));
+        setExpandedVehicles((prev) => ({ ...prev, [targetVehicleId]: true }));
+        setFeedback({
+          type: "ok",
+          text: "Komponen baru berhasil ditambahkan.",
+        });
       }
     } catch {
       setFeedback({ type: "err", text: "Gagal menyimpan komponen." });
@@ -148,23 +275,28 @@ export default function ManagePage() {
     }
   };
 
-  const handleConfirmDelete = async () => {
-    if (!deleteTarget) return;
-    setDeleting(true);
+  const handleConfirmDeleteComponent = async () => {
+    if (!deleteComponentTarget) return;
+    setDeletingComponent(true);
     setFeedback(null);
 
     try {
       const { error } = await supabase
         .from("components")
         .update({ deleted_at: new Date().toISOString() })
-        .eq("id", deleteTarget.id);
+        .eq("id", deleteComponentTarget.id);
       if (error) throw error;
 
-      setComponents((prev) =>
-        prev.filter((item) => item.id !== deleteTarget.id)
-      );
-      if (editingItem?.id === deleteTarget.id) setEditingItem(null);
-      setDeleteTarget(null);
+      setComponentsByVehicle((prev) => ({
+        ...prev,
+        [deleteComponentTarget.vehicle_id]: (
+          prev[deleteComponentTarget.vehicle_id] ?? []
+        ).filter((item) => item.id !== deleteComponentTarget.id),
+      }));
+      if (editingComponent?.id === deleteComponentTarget.id) {
+        setEditingComponent(null);
+      }
+      setDeleteComponentTarget(null);
       setFeedback({
         type: "ok",
         text: "Komponen berhasil dihapus (soft delete).",
@@ -172,7 +304,7 @@ export default function ManagePage() {
     } catch {
       setFeedback({ type: "err", text: "Gagal menghapus komponen." });
     } finally {
-      setDeleting(false);
+      setDeletingComponent(false);
     }
   };
 
@@ -237,91 +369,215 @@ export default function ManagePage() {
         </div>
       )}
 
+      {/* Form Tambah Motor (selalu siap tambah baru; berubah ke Edit saat tombol Edit motor diklik) */}
       <VehicleForm
-        vehicle={vehicle}
+        vehicle={editingVehicle}
         saving={savingVehicle}
+        onCancel={() => setEditingVehicle(null)}
         onSave={handleSaveVehicle}
       />
 
-      {vehicle && (
-        <>
+      {activeComponentVehicle && (
+        <div className="space-y-2">
+          {vehicles.length > 1 && !editingComponent && (
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <span className="text-xs font-medium text-zinc-400">
+                Target motor komponen:
+              </span>
+              <select
+                value={activeComponentVehicle.id}
+                onChange={(e) => setActiveComponentVehicleId(e.target.value)}
+                className="h-9 rounded-xl border border-zinc-800 bg-[#050a08] px-3 text-xs font-semibold text-white outline-none focus:border-[#00ff88]"
+              >
+                {vehicles.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name} {v.plate ? `(${v.plate})` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           <ComponentForm
-            currentKm={vehicle.current_km}
-            editingItem={editingItem}
+            currentKm={activeComponentVehicle.current_km}
+            editingItem={editingComponent}
             saving={savingComponent}
             onSave={handleSaveComponent}
-            onCancelEdit={() => setEditingItem(null)}
-            onRequestDelete={setDeleteTarget}
+            onCancelEdit={() => setEditingComponent(null)}
+            onRequestDelete={setDeleteComponentTarget}
           />
-
-          <section className="motolog-card p-5 sm:p-6">
-            <h2 className="text-base font-bold text-white">
-              Daftar Komponen Aktif ({components.length})
-            </h2>
-
-            {components.length === 0 ? (
-              <p className="mt-3 text-xs text-[#86a89b]">
-                Belum ada komponen. Tambahkan menggunakan form di atas.
-              </p>
-            ) : (
-              <ul className="mt-4 divide-y divide-white/[0.08]">
-                {components.map((item) => (
-                  <li
-                    key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-3 py-3"
-                  >
-                    <div>
-                      <p className="text-sm font-semibold text-white">
-                        {item.name}
-                      </p>
-                      <p className="motolog-mono mt-0.5 text-xs text-[#86a89b]">
-                        {item.interval_km
-                          ? `Tiap ${item.interval_km.toLocaleString("id-ID")} km`
-                          : "Tanpa interval KM"}
-                        {" · "}
-                        {item.interval_days
-                          ? `Tiap ${item.interval_days} hari`
-                          : "Tanpa interval hari"}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEditingItem(item);
-                          window.scrollTo({ top: 180, behavior: "smooth" });
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0b1512] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#34d399]/50 hover:text-[#34d399]"
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                        <span>Edit</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setDeleteTarget(item)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#fca5a5] transition hover:bg-[#f87171]/20"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        <span>Hapus</span>
-                      </button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </>
+        </div>
       )}
 
-      {deleteTarget && (
+      {/* Satu wrap per motor dengan branch komponen servis di bawahnya */}
+      <section className="space-y-4">
+        <h2 className="px-1 text-base font-bold text-white">
+          Daftar Motor & Komponen ({vehicles.length})
+        </h2>
+
+        {vehicles.length === 0 ? (
+          <div className="motolog-card p-6 text-xs text-[#86a89b]">
+            Belum ada motor. Tambahkan menggunakan form Tambah Motor di atas.
+          </div>
+        ) : (
+          vehicles.map((veh) => {
+            const items = componentsByVehicle[veh.id] ?? [];
+            const isExpanded = expandedVehicles[veh.id] ?? true;
+
+            return (
+              <div
+                key={veh.id}
+                className="motolog-card space-y-4 p-5 sm:p-6"
+              >
+                {/* Header motor di dalam wrap */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+                  <button
+                    type="button"
+                    onClick={() => toggleVehicleBranch(veh.id)}
+                    className="flex items-center gap-2.5 text-left"
+                  >
+                    {isExpanded ? (
+                      <ChevronDown className="h-4 w-4 text-[#34d399]" />
+                    ) : (
+                      <ChevronRight className="h-4 w-4 text-[#86a89b]" />
+                    )}
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-base font-bold text-white">
+                          {veh.name}
+                        </span>
+                        {veh.plate && (
+                          <span className="rounded-lg border border-[#34d399]/25 bg-[#34d399]/10 px-2 py-0.5 text-[11px] font-semibold text-[#34d399]">
+                            {veh.plate}
+                          </span>
+                        )}
+                      </div>
+                      <p className="motolog-mono mt-0.5 text-xs text-[#86a89b]">
+                        {veh.current_km.toLocaleString("id-ID")} km ·{" "}
+                        {items.length} komponen
+                      </p>
+                    </div>
+                  </button>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveComponentVehicleId(veh.id);
+                        setEditingComponent(null);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#34d399]/30 bg-[#34d399]/10 px-3 py-1.5 text-xs font-semibold text-[#34d399] transition hover:bg-[#34d399]/20"
+                    >
+                      <span>+ Komponen</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingVehicle(veh);
+                        window.scrollTo({ top: 140, behavior: "smooth" });
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0b1512] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#34d399]/50 hover:text-[#34d399]"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                      <span>Edit</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setDeleteVehicleTarget(veh)}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#fca5a5] transition hover:bg-[#f87171]/20"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>Hapus</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Branch komponen servis khusus motor ini */}
+                {isExpanded && (
+                  <div className="ml-2 border-l-2 border-[#34d399]/30 pl-4">
+                    {items.length === 0 ? (
+                      <p className="py-2 text-xs text-[#86a89b]">
+                        Belum ada komponen servis untuk motor ini.
+                      </p>
+                    ) : (
+                      <ul className="divide-y divide-white/[0.06]">
+                        {items.map((item) => (
+                          <li
+                            key={item.id}
+                            className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
+                          >
+                            <div>
+                              <p className="text-sm font-semibold text-white">
+                                {item.name}
+                              </p>
+                              <p className="motolog-mono mt-0.5 text-xs text-[#86a89b]">
+                                {item.interval_km
+                                  ? `Tiap ${item.interval_km.toLocaleString("id-ID")} km`
+                                  : "Tanpa interval KM"}
+                                {" · "}
+                                {item.interval_days
+                                  ? `Tiap ${item.interval_days} hari`
+                                  : "Tanpa interval hari"}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setActiveComponentVehicleId(veh.id);
+                                  setEditingComponent(item);
+                                  window.scrollTo({
+                                    top: 260,
+                                    behavior: "smooth",
+                                  });
+                                }}
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0b1512] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-[#34d399]/50 hover:text-[#34d399]"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                                <span>Edit</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => setDeleteComponentTarget(item)}
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#fca5a5] transition hover:bg-[#f87171]/20"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                                <span>Hapus</span>
+                              </button>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </section>
+
+      {deleteComponentTarget && (
         <ConfirmDeleteModal
           title="Hapus Komponen?"
-          itemName={deleteTarget.name}
-          deleting={deleting}
-          onCancel={() => setDeleteTarget(null)}
-          onConfirm={handleConfirmDelete}
+          itemName={deleteComponentTarget.name}
+          deleting={deletingComponent}
+          onCancel={() => setDeleteComponentTarget(null)}
+          onConfirm={handleConfirmDeleteComponent}
+        />
+      )}
+
+      {deleteVehicleTarget && (
+        <ConfirmDeleteModal
+          title="Hapus Motor?"
+          itemName={deleteVehicleTarget.name}
+          deleting={deletingVehicle}
+          onCancel={() => setDeleteVehicleTarget(null)}
+          onConfirm={handleConfirmDeleteVehicle}
         />
       )}
     </div>
