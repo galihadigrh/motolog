@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { PwaUpdates } from "@/components/PwaUpdates";
 
@@ -20,7 +21,9 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body className="font-sans antialiased selection:bg-[#f2bd16]/20 selection:text-[#087e68]">
-        <PwaUpdates />
+        <Suspense fallback={null}>
+          <PwaUpdates />
+        </Suspense>
         {children}
       </body>
     </html>
