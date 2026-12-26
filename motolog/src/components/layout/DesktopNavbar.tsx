@@ -9,7 +9,7 @@ import { LogoutButton } from "@/features/auth/LogoutButton";
 const navItems = [
   { href: "/", label: "Beranda" },
   { href: "/manage", label: "Kendaraan & Servis" },
-  { href: "/about", label: "Tentang MotoLog" },
+  { href: "/settings", label: "Pengaturan" },
 ];
 
 function DesktopNavbarContent() {

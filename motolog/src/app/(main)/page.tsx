@@ -40,6 +40,7 @@ export default function HomePage() {
   const supabase = useMemo(() => createClient(), []);
 
   const [showSplash, setShowSplash] = useState(true);
+  const [greetingName, setGreetingName] = useState("pengendara");
 
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
@@ -121,6 +122,14 @@ export default function HomePage() {
         setLoading(false);
         return;
       }
+
+      const accountName =
+        user.user_metadata?.display_name ||
+        user.user_metadata?.full_name ||
+        user.user_metadata?.name ||
+        user.email?.split("@")[0] ||
+        "pengendara";
+      setGreetingName(String(accountName));
 
       const { data: vehicleRows, error: vehicleErr } = await supabase
         .from("vehicles")
@@ -434,8 +443,8 @@ export default function HomePage() {
           <div className="flex items-end justify-between gap-3">
             <div>
               <p className="text-xs font-medium tracking-wide text-[#9aa1a8]">Garasimu, ringkas dan terpantau</p>
-              <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#181914] sm:text-3xl">
-                Hai, {activeVehicle.name}
+              <h1 className="mt-1 break-words text-2xl font-semibold tracking-tight text-[#181914] sm:text-3xl">
+                Hai, {greetingName}
               </h1>
             </div>
             {vehicles.length > 1 ? (

@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Wrench, Info, Plus } from "lucide-react";
+import { Home, Wrench, Plus, Settings2 } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Beranda", icon: Home },
@@ -14,7 +14,7 @@ const navItems = [
     icon: Plus,
     action: true,
   },
-  { href: "/about", label: "Tentang", icon: Info },
+  { href: "/settings", label: "Pengaturan", icon: Settings2 },
 ];
 
 function MobileBottomNavContent() {
