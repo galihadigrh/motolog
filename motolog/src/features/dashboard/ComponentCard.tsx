@@ -72,7 +72,7 @@ export function ComponentCard({
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-base font-semibold text-[#181914]">{component.name}</h3>
           <span
-            className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${style.badge}`}
+            className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${style.badge}`}
           >
             {style.label}
           </span>

@@ -478,9 +478,9 @@ export default function HomePage() {
                 : "hover:border-[#b42318]/30"
             }`}
           >
-            <div className="flex items-center gap-1.5 text-[#b42318]"><AlertTriangle aria-hidden="true" className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Terlambat</span></div>
+            <div className="flex items-center gap-1.5 text-[#b42318]"><AlertTriangle aria-hidden="true" className="h-4 w-4" /><span className="text-[11px] font-semibold uppercase tracking-wide sm:text-xs">Terlambat</span></div>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.overdue}</p>
-            <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">perlu dicek</p>
+            <p className="mt-0.5 text-[11px] text-[#9aa1a8] sm:text-xs">perlu dicek</p>
           </button>
           <button
             type="button"
@@ -494,9 +494,9 @@ export default function HomePage() {
                 : "hover:border-[#a87900]/30"
             }`}
           >
-            <div className="flex items-center gap-1.5 text-[#8b5d00]"><ArrowUpRight aria-hidden="true" className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Waspada</span></div>
+            <div className="flex items-center gap-1.5 text-[#8b5d00]"><ArrowUpRight aria-hidden="true" className="h-4 w-4" /><span className="text-[11px] font-semibold uppercase tracking-wide sm:text-xs">Waspada</span></div>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.warning}</p>
-            <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">segera servis</p>
+            <p className="mt-0.5 text-[11px] text-[#9aa1a8] sm:text-xs">segera servis</p>
           </button>
           <button
             type="button"
@@ -510,9 +510,9 @@ export default function HomePage() {
                 : "hover:border-[#087e68]/30"
             }`}
           >
-            <div className="flex items-center gap-1.5 text-[#087e68]"><ShieldCheck aria-hidden="true" className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Aman</span></div>
+            <div className="flex items-center gap-1.5 text-[#087e68]"><ShieldCheck aria-hidden="true" className="h-4 w-4" /><span className="text-[11px] font-semibold uppercase tracking-wide sm:text-xs">Aman</span></div>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.safe}</p>
-            <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">terpantau baik</p>
+            <p className="mt-0.5 text-[11px] text-[#9aa1a8] sm:text-xs">terpantau baik</p>
           </button>
         </section>
 

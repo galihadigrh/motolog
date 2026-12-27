@@ -49,9 +49,9 @@ export function Toast({ toast, onDismiss, duration = 3000 }: ToastProps) {
           type="button"
           onClick={onDismiss}
           aria-label="Tutup notifikasi"
-          className="rounded-md p-1 text-[#62645c] transition hover:text-[#181914]"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl text-[#62645c] transition hover:bg-[#f1eed8] hover:text-[#181914]"
         >
-          <X className="h-3.5 w-3.5" />
+          <X aria-hidden="true" className="h-4 w-4" />
         </button>
       </div>
     </div>
