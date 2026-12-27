@@ -116,7 +116,7 @@ export function KmSummaryCard({
         <button
           type="button"
           onClick={onOpenUpdateKm}
-          className="motolog-glow inline-flex min-h-12 [&_span]:text-slate-950 items-center justify-center gap-2 rounded-2xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e] active:scale-[0.98] sm:min-w-40"
+          className="neo-button inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] hover:bg-[#ffcf2e] sm:min-w-40"
         >
           <Plus className="h-4 w-4 stroke-[2.5]" />
           <span>Perbarui km</span>

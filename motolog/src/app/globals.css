@@ -31,8 +31,8 @@ button:enabled { cursor: pointer; }
 }
 
 input:not([type="checkbox"]):not([type="radio"]), select, textarea {
-  border-color: #25251f;
-  background-color: #fffef7;
+  border: 2px solid #20211d;
+  background-color: var(--surface);
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -44,8 +44,8 @@ input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:f
 button:enabled:active, a:active { transform: scale(0.98); }
 
 .peacock-panel {
-  background: #eeebd5;
-  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-raised);
+  border: 2px solid #181914;
   color: var(--text-primary);
 }
 
@@ -53,37 +53,40 @@ button:enabled:active, a:active { transform: scale(0.98); }
 
 .motolog-card {
   background: var(--surface);
-  border: 1.5px solid var(--border-subtle);
+  border: 2px solid #181914;
   border-radius: 1.25rem;
-  box-shadow: 0 3px 0 rgba(24, 25, 20, 0.08);
+  box-shadow: 0 4px 0 #181914;
   transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
-.motolog-card:hover { border-color: #087e68; }
-
-.motolog-card-subtle {
-  background: #fffef7;
-  border: 1px solid rgba(32, 33, 29, 0.12);
-  box-shadow: 0 1px 3px rgba(24, 25, 20, 0.04);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.motolog-card-subtle:hover {
-  border-color: rgba(8, 126, 104, 0.28);
-  box-shadow: 0 2px 8px rgba(24, 25, 20, 0.05);
-}
+.motolog-card:hover { border-color: #181914; }
 
 .glass-nav {
-  border: 1.5px solid #20211d;
-  background: rgba(255, 254, 247, 0.96);
-  box-shadow: 0 8px 24px rgba(24, 25, 20, 0.1);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  border: 2px solid #181914;
+  background: var(--surface);
+  box-shadow: 0 4px 0 #181914;
   scrollbar-width: none;
 }
 
 .glass-nav::-webkit-scrollbar { display: none; }
-.motolog-glow { box-shadow: 0 3px 0 rgba(24, 25, 20, 0.16); }
+.motolog-glow { box-shadow: 0 4px 0 #181914; }
+
+.neo-button {
+  border: 2px solid #181914;
+  box-shadow: 0 4px 0 #181914;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.neo-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #181914;
+}
+
+.neo-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #181914;
+}
+
 .motolog-mono { font-family: inherit; font-variant-numeric: tabular-nums; }
 
 @keyframes motologMorphIn {
@@ -106,4 +109,5 @@ button:enabled:active, a:active { transform: scale(0.98); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .neo-button:hover, .neo-button:active { transform: none; }
 }

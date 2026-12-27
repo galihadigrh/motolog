@@ -60,10 +60,10 @@ export function StatusFilterBar({
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(chip.value)}
-              className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-full border px-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2 sm:text-xs ${
+              className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-full border-2 px-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2 sm:text-xs ${
                 isActive
-                  ? "border-[#f2bd16] bg-[#f2bd16] text-[#181914]"
-                  : "border-[#20211d]/15 bg-[#fffef7] text-[#62645c] hover:border-[#087e68]/40 hover:text-[#181914]"
+                  ? "border-[#181914] bg-[#f2bd16] text-[#181914]"
+                  : "border-[#181914] bg-[#fffef7] text-[#62645c] hover:bg-[#f1eed8] hover:text-[#181914]"
               }`}
             >
               <span className="truncate">{chip.label}</span>
@@ -91,7 +91,7 @@ export function StatusFilterBar({
           onChange={(event) => {
             if (event.target.value) onChange(event.target.value as FilterValue);
           }}
-          className="h-11 w-full appearance-none rounded-xl border border-[#20211d]/15 bg-[#fffef7] px-3 pr-10 text-sm font-medium text-[#62645c] outline-none transition hover:border-[#087e68]/40 focus-visible:border-[#087e68]"
+          className="h-11 w-full appearance-none rounded-xl border-2 border-[#20211d] bg-[#fffef7] px-3 pr-10 text-sm font-medium text-[#62645c] outline-none transition hover:border-[#087e68]/40 focus-visible:border-[#087e68]"
         >
           <option value="">Filter status lainnya</option>
           <option value="overdue">Terlambat ({counts.overdue})</option>
@@ -119,10 +119,10 @@ export function StatusFilterBar({
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(chip.value)}
-              className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2 ${
+              className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border-2 px-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2 ${
                 isActive
-                  ? "border-[#f2bd16] bg-[#f2bd16] text-[#181914]"
-                  : "border-[#20211d]/15 bg-[#fffef7] text-[#62645c] hover:border-[#087e68]/40 hover:text-[#181914]"
+                  ? "border-[#181914] bg-[#f2bd16] text-[#181914]"
+                  : "border-[#181914] bg-[#fffef7] text-[#62645c] hover:bg-[#f1eed8] hover:text-[#181914]"
               }`}
             >
               {chip.dotColor && (
@@ -137,7 +137,7 @@ export function StatusFilterBar({
 
       <Link
         href="/manage"
-        className="hidden min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#20211d]/15 bg-[#fffef7] px-4 text-sm font-semibold text-[#181914] transition hover:border-[#f2bd16]/60 hover:text-[#087e68] md:inline-flex"
+        className="hidden min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-[#20211d] bg-[#fffef7] px-4 text-sm font-semibold text-[#181914] transition hover:border-[#f2bd16]/60 hover:text-[#087e68] md:inline-flex"
       >
         <Plus className="h-4 w-4" />
         <span>Komponen</span>

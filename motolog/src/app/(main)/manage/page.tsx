@@ -32,11 +32,11 @@ function ActionMenu({ label, onEdit, onDelete }: ActionMenuProps) {
     <details className="relative">
       <summary
         aria-label={`Aksi untuk ${label}`}
-        className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-[#20211d]/15 bg-[#f1eed8] text-[#303129] transition hover:border-[#f2bd16]/50 hover:text-[#087e68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden"
+        className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-xl border-2 border-[#181914] bg-[#f1eed8] text-[#303129] transition hover:border-[#f2bd16]/50 hover:text-[#087e68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden"
       >
         <MoreHorizontal aria-hidden="true" className="h-5 w-5" />
       </summary>
-      <div className="absolute right-0 top-full z-20 mt-1.5 min-w-40 rounded-xl border border-[#20211d]/15 bg-[#fffef7] p-1.5 shadow-lg">
+      <div className="absolute right-0 top-full z-20 mt-1.5 min-w-40 rounded-xl border-2 border-[#181914] bg-[#fffef7] p-1.5 shadow-[0_4px_0_#181914]">
         <button
           type="button"
           onClick={(event) => {

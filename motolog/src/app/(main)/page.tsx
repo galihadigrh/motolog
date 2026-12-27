@@ -424,7 +424,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/manage"
-            className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e]"
+            className="neo-button mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] hover:bg-[#ffcf2e]"
           >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             <span>Tambah Motor</span>
@@ -521,8 +521,8 @@ export default function HomePage() {
             <p className="mb-1 text-xs font-medium uppercase tracking-[0.16em] text-[#9aa1a8]">Berikutnya untuk motormu</p>
             <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Jadwal servis</h2>
           </div>
-          <Link href="/manage" className="flex min-h-11 items-center gap-1 text-sm text-cyan-200 sm:hidden">
-            <Plus size={16} /> Komponen
+          <Link href="/manage" className="neo-button inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#f2bd16] px-3.5 text-sm font-bold text-[#181914] hover:bg-[#ffcf2e] sm:hidden">
+            <Plus aria-hidden="true" size={16} /> Komponen
           </Link>
         </div>
         <StatusFilterBar
@@ -542,7 +542,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/manage"
-              className="motolog-glow mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] transition hover:bg-[#ffcf2e]"
+              className="neo-button mt-5 inline-flex h-11 items-center gap-2 rounded-2xl bg-[#f2bd16] px-5 text-sm font-bold text-[#181914] hover:bg-[#ffcf2e]"
             >
               <Plus className="h-4 w-4 stroke-[2.5]" />
               <span>Tambah Komponen</span>

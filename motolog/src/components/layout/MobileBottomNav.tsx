@@ -38,7 +38,7 @@ function MobileBottomNavContent() {
               aria-current={isActive && !action ? "page" : undefined}
               className={`flex h-12 min-w-[66px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl px-2 text-[10px] font-medium transition ${
                 action
-                  ? "bg-[#f2bd16] text-[#181914]"
+                  ? "neo-button bg-[#f2bd16] text-[#181914]"
                   : isActive
                     ? "bg-[#087e68]/10 text-[#087e68]"
                     : "text-[#62645c] hover:text-[#181914]"
