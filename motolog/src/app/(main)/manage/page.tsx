@@ -5,11 +5,13 @@ import {
   ChevronDown,
   ChevronRight,
   Download,
+  MoreHorizontal,
   Pencil,
   Trash2,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { downloadJsonBackup } from "@/lib/exportJson";
+import { calculateReminder } from "@/lib/reminders";
 import { ComponentItem, ServiceLog, Vehicle } from "@/types/database";
 import { BackButton } from "@/components/ui/BackButton";
 import { ConfirmDeleteModal } from "@/components/ui/ConfirmDeleteModal";
@@ -18,6 +20,49 @@ import {
   ComponentForm,
   ComponentFormPayload,
 } from "@/features/components-crud/ComponentForm";
+
+interface ActionMenuProps {
+  label: string;
+  onEdit: () => void;
+  onDelete: () => void;
+}
+
+function ActionMenu({ label, onEdit, onDelete }: ActionMenuProps) {
+  return (
+    <details className="relative">
+      <summary
+        aria-label={`Aksi untuk ${label}`}
+        className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-[#20211d]/15 bg-[#f1eed8] text-[#303129] transition hover:border-[#f2bd16]/50 hover:text-[#087e68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden"
+      >
+        <MoreHorizontal aria-hidden="true" className="h-5 w-5" />
+      </summary>
+      <div className="absolute right-0 top-full z-20 mt-1.5 min-w-40 rounded-xl border border-[#20211d]/15 bg-[#fffef7] p-1.5 shadow-lg">
+        <button
+          type="button"
+          onClick={(event) => {
+            event.currentTarget.closest("details")?.removeAttribute("open");
+            onEdit();
+          }}
+          className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm font-medium text-[#303129] transition hover:bg-[#f1eed8] hover:text-[#087e68]"
+        >
+          <Pencil aria-hidden="true" className="h-4 w-4" />
+          Edit
+        </button>
+        <button
+          type="button"
+          onClick={(event) => {
+            event.currentTarget.closest("details")?.removeAttribute("open");
+            onDelete();
+          }}
+          className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm font-medium text-[#b42318] transition hover:bg-[#f87171]/10"
+        >
+          <Trash2 aria-hidden="true" className="h-4 w-4" />
+          Hapus
+        </button>
+      </div>
+    </details>
+  );
+}
 
 export default function ManagePage() {
   const supabase = useMemo(() => createClient(), []);
@@ -425,6 +470,29 @@ export default function ManagePage() {
           vehicles.map((veh) => {
             const items = componentsByVehicle[veh.id] ?? [];
             const isExpanded = expandedVehicles[veh.id] ?? true;
+            const statusCounts = items.reduce(
+              (result, item) => {
+                result[calculateReminder(item, veh.current_km).status] += 1;
+                return result;
+              },
+              { overdue: 0, warning: 0, safe: 0, log_only: 0 }
+            );
+            const needsAttention = statusCounts.overdue + statusCounts.warning;
+            const monitoredCount = items.length - statusCounts.log_only;
+            const vehicleStatusSummary =
+              needsAttention > 0
+                ? `${needsAttention} perlu dicek`
+                : monitoredCount > 0
+                  ? `${statusCounts.safe} komponen aman`
+                  : items.length > 0
+                    ? "Tanpa pengingat"
+                    : "Belum ada komponen";
+            const vehicleStatusColor =
+              needsAttention > 0
+                ? "text-[#b42318]"
+                : monitoredCount > 0
+                  ? "text-[#087e68]"
+                  : "text-[#62645c]";
 
             return (
               <div
@@ -435,13 +503,14 @@ export default function ManagePage() {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#20211d]/15 pb-4">
                   <button
                     type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => toggleVehicleBranch(veh.id)}
                     className="flex items-center gap-2.5 text-left"
                   >
                     {isExpanded ? (
-                      <ChevronDown className="h-4 w-4 text-[#087e68]" />
+                      <ChevronDown aria-hidden="true" className="h-4 w-4 text-[#087e68]" />
                     ) : (
-                      <ChevronRight className="h-4 w-4 text-[#62645c]" />
+                      <ChevronRight aria-hidden="true" className="h-4 w-4 text-[#62645c]" />
                     )}
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -455,8 +524,10 @@ export default function ManagePage() {
                         )}
                       </div>
                       <p className="motolog-mono mt-0.5 text-xs text-[#62645c]">
-                        {veh.current_km.toLocaleString("id-ID")} km ·{" "}
-                        {items.length} komponen
+                        {veh.current_km.toLocaleString("id-ID")} km · {items.length} komponen
+                      </p>
+                      <p className={`mt-1 text-[11px] font-semibold ${vehicleStatusColor}`}>
+                        {vehicleStatusSummary}
                       </p>
                     </div>
                   </button>
@@ -468,31 +539,18 @@ export default function ManagePage() {
                         setActiveComponentVehicleId(veh.id);
                         setEditingComponent(null);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#f2bd16]/30 bg-[#f2bd16]/10 px-3 py-1.5 text-xs font-semibold text-[#087e68] transition hover:bg-[#f2bd16]/20"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#f2bd16]/30 bg-[#f2bd16]/10 px-3 py-1.5 text-xs font-semibold text-[#087e68] transition hover:bg-[#f2bd16]/20"
                     >
                       <span>+ Komponen</span>
                     </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
+                    <ActionMenu
+                      label={`motor ${veh.name}`}
+                      onEdit={() => {
                         setEditingVehicle(veh);
                         window.scrollTo({ top: 140, behavior: "smooth" });
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#20211d]/15 bg-[#f1eed8] px-3 py-1.5 text-xs font-medium text-[#303129] transition hover:border-[#f2bd16]/50 hover:text-[#087e68]"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                      <span>Edit</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setDeleteVehicleTarget(veh)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#b42318] transition hover:bg-[#f87171]/20"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      <span>Hapus</span>
-                    </button>
+                      onDelete={() => setDeleteVehicleTarget(veh)}
+                    />
                   </div>
                 </div>
 
@@ -525,32 +583,18 @@ export default function ManagePage() {
                               </p>
                             </div>
 
-                            <div className="flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setActiveComponentVehicleId(veh.id);
-                                  setEditingComponent(item);
-                                  window.scrollTo({
-                                    top: 260,
-                                    behavior: "smooth",
-                                  });
-                                }}
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#20211d]/15 bg-[#f1eed8] px-3 py-1.5 text-xs font-medium text-[#303129] transition hover:border-[#f2bd16]/50 hover:text-[#087e68]"
-                              >
-                                <Pencil className="h-3.5 w-3.5" />
-                                <span>Edit</span>
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={() => setDeleteComponentTarget(item)}
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-[#f87171]/25 bg-[#f87171]/10 px-3 py-1.5 text-xs font-medium text-[#b42318] transition hover:bg-[#f87171]/20"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                                <span>Hapus</span>
-                              </button>
-                            </div>
+                            <ActionMenu
+                              label={`komponen ${item.name}`}
+                              onEdit={() => {
+                                setActiveComponentVehicleId(veh.id);
+                                setEditingComponent(item);
+                                window.scrollTo({
+                                  top: 260,
+                                  behavior: "smooth",
+                                });
+                              }}
+                              onDelete={() => setDeleteComponentTarget(item)}
+                            />
                           </li>
                         ))}
                       </ul>
