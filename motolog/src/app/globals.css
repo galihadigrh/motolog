@@ -61,6 +61,18 @@ button:enabled:active, a:active { transform: scale(0.98); }
 
 .motolog-card:hover { border-color: #087e68; }
 
+.motolog-card-subtle {
+  background: #fffef7;
+  border: 1px solid rgba(32, 33, 29, 0.12);
+  box-shadow: 0 1px 3px rgba(24, 25, 20, 0.04);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.motolog-card-subtle:hover {
+  border-color: rgba(8, 126, 104, 0.28);
+  box-shadow: 0 2px 8px rgba(24, 25, 20, 0.05);
+}
+
 .glass-nav {
   border: 1.5px solid #20211d;
   background: rgba(255, 254, 247, 0.96);

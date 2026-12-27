@@ -67,7 +67,7 @@ export function ComponentCard({
   const style = STATUS_STYLES[reminder.status];
 
   return (
-    <article className="motolog-card flex flex-col justify-between p-5 sm:p-6 hover:-translate-y-0.5">
+    <article className="motolog-card motolog-card-subtle flex flex-col justify-between p-5 sm:p-6">
       <div>
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-base font-semibold text-[#181914]">{component.name}</h3>
