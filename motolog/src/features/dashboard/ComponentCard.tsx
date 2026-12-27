@@ -14,6 +14,25 @@ interface ComponentCardProps {
   onQuickService: (component: ComponentItem) => void;
 }
 
+function getServiceActionLabel(componentName: string): string {
+  const name = componentName.trim().toLocaleLowerCase("id-ID");
+
+  if (name.includes("filter oli")) return "Catat ganti filter oli";
+  if (name.includes("filter udara")) return "Catat ganti filter udara";
+  if (name.includes("oli gardan")) return "Catat ganti oli gardan";
+  if (name.includes("oli")) return "Catat ganti oli";
+  if (name.includes("kampas rem")) return "Catat ganti kampas rem";
+  if (name.includes("v-belt") || name.includes("van belt")) return "Catat ganti V-belt";
+  if (name.includes("rantai")) return "Catat servis rantai";
+  if (name.includes("busi")) return "Catat ganti busi";
+  if (name.includes("aki")) return "Catat ganti aki";
+  if (name.includes("ban")) return "Catat ganti ban";
+  if (name.includes("shock") || name.includes("suspensi")) return "Catat servis suspensi";
+  if (name.includes("rem")) return "Catat servis rem";
+
+  return "Catat servis";
+}
+
 const STATUS_STYLES: Record<
   ReminderStatus,
   { badge: string; bar: string; label: string }
@@ -90,10 +109,10 @@ export function ComponentCard({
         <button
           type="button"
           onClick={() => onQuickService(component)}
-          className="min-h-11 inline-flex items-center gap-1.5 rounded-xl bg-[#f2bd16]/12 px-3.5 py-1.5 text-xs font-semibold text-[#087e68] transition hover:bg-[#f2bd16] hover:text-[#181914]"
+          className="min-h-11 inline-flex max-w-[72%] items-center justify-center gap-1.5 rounded-xl bg-[#f2bd16]/12 px-3 py-1.5 text-center text-[11px] font-semibold leading-tight text-[#087e68] transition hover:bg-[#f2bd16] hover:text-[#181914] sm:text-xs"
         >
-          <CheckCircle2 className="h-3.5 w-3.5" />
-          <span>Catat servis</span>
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+          <span className="line-clamp-2">{getServiceActionLabel(component.name)}</span>
         </button>
       </div>
     </article>
