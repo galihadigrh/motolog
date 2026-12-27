@@ -11,6 +11,7 @@ function loginError(requestUrl: URL, reason: string) {
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
+  const flowId = requestUrl.searchParams.get("sb_flow_id");
   const requestedNext = requestUrl.searchParams.get("next") ?? "/";
   const requestedUrl = new URL(requestedNext, requestUrl.origin);
   const next =
@@ -25,6 +26,7 @@ export async function GET(request: Request) {
     requestUrl.searchParams.get("error");
   console.info("Google OAuth callback received", {
     hasCode: Boolean(code),
+    hasFlowId: Boolean(flowId),
     providerError: providerError ?? null,
     redirectPath: next,
   });
@@ -41,7 +43,10 @@ export async function GET(request: Request) {
 
   const supabase = await createClient();
   const { error: exchangeError } =
-    await supabase.auth.exchangeCodeForSession(code);
+    await supabase.auth.exchangeCodeForSession(
+      code,
+      flowId ? { flowId } : undefined,
+    );
 
   if (exchangeError) {
     console.error("Google OAuth code exchange failed:", exchangeError.code);
