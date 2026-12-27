@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Plus, Wrench, ArrowUpRight, ShieldCheck, AlertTriangle } from "lucide-react";
+import { Plus, Wrench, ArrowUpRight, ShieldCheck, AlertTriangle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { calculateReminder } from "@/lib/reminders";
 import { ComponentItem, Vehicle } from "@/types/database";
@@ -440,25 +440,23 @@ export default function HomePage() {
         )}
 
         <section className="space-y-5">
-          <div className="flex items-end justify-between gap-3">
+          <div className="flex items-end gap-3">
             <div>
               <p className="text-xs font-medium tracking-wide text-[#9aa1a8]">Garasimu, ringkas dan terpantau</p>
               <h1 className="mt-1 break-words text-2xl font-semibold tracking-tight text-[#181914] sm:text-3xl">
                 Hai, {greetingName}
               </h1>
             </div>
-            {vehicles.length > 1 ? (
-              <div className="relative max-w-[48%]">
-                <label htmlFor="home-vehicle-select" className="sr-only">Pilih Motor</label>
-                <select id="home-vehicle-select" value={activeVehicle.id} onChange={(e) => handleSelectVehicle(e.target.value)} className="h-11 max-w-full appearance-none rounded-xl border border-[#20211d]/15 bg-[#fffef7] pl-3 pr-8 text-xs font-semibold text-[#181914] outline-none transition hover:border-[#f2bd16]/40 focus:border-[#f2bd16]">
-                  {vehicles.map((v) => <option key={v.id} value={v.id} className="bg-[#f1eed8]">{v.name}{v.plate ? ` (${v.plate})` : ""}</option>)}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#087e68]" />
-              </div>
-            ) : <span className="text-xs text-[#9aa1a8]">{activeVehicle.plate ?? "Motor aktif"}</span>}
           </div>
 
-          <KmSummaryCard vehicle={activeVehicle} lastSyncedLabel={lastSyncedLabel} isOffline={isOffline} onOpenUpdateKm={() => setShowUpdateKm(true)} />
+          <KmSummaryCard
+            vehicle={activeVehicle}
+            vehicles={vehicles}
+            onSelectVehicle={handleSelectVehicle}
+            lastSyncedLabel={lastSyncedLabel}
+            isOffline={isOffline}
+            onOpenUpdateKm={() => setShowUpdateKm(true)}
+          />
         </section>
 
         <section aria-label="Ringkasan status servis" className="grid grid-cols-3 gap-2.5 sm:gap-3">
