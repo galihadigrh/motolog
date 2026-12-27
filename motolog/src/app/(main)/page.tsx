@@ -266,9 +266,15 @@ export default function HomePage() {
     const list =
       activeFilter === "all"
         ? enrichedComponents
-        : enrichedComponents.filter(
-            (item) => item.reminder.status === activeFilter
-          );
+        : activeFilter === "attention"
+          ? enrichedComponents.filter(
+              (item) =>
+                item.reminder.status === "overdue" ||
+                item.reminder.status === "warning"
+            )
+          : enrichedComponents.filter(
+              (item) => item.reminder.status === activeFilter
+            );
 
     const order = { overdue: 0, warning: 1, safe: 2, log_only: 3 };
     return [...list].sort(
