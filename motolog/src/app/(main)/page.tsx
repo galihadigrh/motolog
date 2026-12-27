@@ -462,21 +462,54 @@ export default function HomePage() {
         </section>
 
         <section aria-label="Ringkasan status servis" className="grid grid-cols-3 gap-2.5 sm:gap-3">
-          <div className="motolog-card min-w-0 p-3.5 sm:p-4">
-            <div className="flex items-center gap-1.5 text-[#b42318]"><AlertTriangle className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Terlambat</span></div>
+          <button
+            type="button"
+            aria-label={`Tampilkan ${counts.overdue} komponen terlambat`}
+            aria-pressed={activeFilter === "overdue"}
+            disabled={counts.overdue === 0}
+            onClick={() => setActiveFilter("overdue")}
+            className={`motolog-card min-h-[112px] min-w-0 p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b42318] focus-visible:ring-offset-2 disabled:cursor-default sm:p-4 ${
+              activeFilter === "overdue"
+                ? "border-[#b42318]/35 bg-[#b42318]/[0.04]"
+                : "hover:border-[#b42318]/30"
+            }`}
+          >
+            <div className="flex items-center gap-1.5 text-[#b42318]"><AlertTriangle aria-hidden="true" className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Terlambat</span></div>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.overdue}</p>
             <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">perlu dicek</p>
-          </div>
-          <div className="motolog-card min-w-0 p-3.5 sm:p-4">
-            <div className="flex items-center gap-1.5 text-[#8b5d00]"><ArrowUpRight className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Waspada</span></div>
+          </button>
+          <button
+            type="button"
+            aria-label={`Tampilkan ${counts.warning} komponen waspada`}
+            aria-pressed={activeFilter === "warning"}
+            disabled={counts.warning === 0}
+            onClick={() => setActiveFilter("warning")}
+            className={`motolog-card min-h-[112px] min-w-0 p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a87900] focus-visible:ring-offset-2 disabled:cursor-default sm:p-4 ${
+              activeFilter === "warning"
+                ? "border-[#a87900]/35 bg-[#a87900]/[0.04]"
+                : "hover:border-[#a87900]/30"
+            }`}
+          >
+            <div className="flex items-center gap-1.5 text-[#8b5d00]"><ArrowUpRight aria-hidden="true" className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Waspada</span></div>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.warning}</p>
             <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">segera servis</p>
-          </div>
-          <div className="motolog-card min-w-0 p-3.5 sm:p-4">
-            <div className="flex items-center gap-1.5 text-[#087e68]"><ShieldCheck className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Aman</span></div>
+          </button>
+          <button
+            type="button"
+            aria-label={`Tampilkan ${counts.safe} komponen aman`}
+            aria-pressed={activeFilter === "safe"}
+            disabled={counts.safe === 0}
+            onClick={() => setActiveFilter("safe")}
+            className={`motolog-card min-h-[112px] min-w-0 p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2 disabled:cursor-default sm:p-4 ${
+              activeFilter === "safe"
+                ? "border-[#087e68]/35 bg-[#087e68]/[0.04]"
+                : "hover:border-[#087e68]/30"
+            }`}
+          >
+            <div className="flex items-center gap-1.5 text-[#087e68]"><ShieldCheck aria-hidden="true" className="h-4 w-4" /><span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">Aman</span></div>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-[#181914]">{counts.safe}</p>
             <p className="mt-0.5 text-[10px] text-[#9aa1a8] sm:text-xs">terpantau baik</p>
-          </div>
+          </button>
         </section>
 
         <div className="flex items-end justify-between gap-3">
