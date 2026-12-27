@@ -83,7 +83,7 @@ export function VehicleForm({
           <input
             type="text"
             required
-            placeholder="Contoh: Yamaha Vixion 2019"
+            placeholder="Contoh: BMW R 1250 GS"
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] placeholder-zinc-600 outline-none focus:border-[#f2bd16]"
@@ -96,7 +96,7 @@ export function VehicleForm({
           </label>
           <input
             type="text"
-            placeholder="AG 2581 EAI"
+            placeholder="AG 1234 RGA"
             value={plate}
             onChange={(e) => setPlate(e.target.value.toUpperCase())}
             className="h-11 w-full rounded-xl border border-[#20211d] bg-[#fffef7] px-3.5 text-sm text-[#181914] placeholder-zinc-600 outline-none focus:border-[#f2bd16]"
