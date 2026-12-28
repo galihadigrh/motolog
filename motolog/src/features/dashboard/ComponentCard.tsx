@@ -82,12 +82,14 @@ export function ComponentCard({
           {reminder.labelText}
         </p>
         {reminder.status !== "log_only" && (
-        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#087e68]/10">
-          <div
-            className={`motolog-bar-fill h-full rounded-full transition-all duration-300 ${style.bar}`}
-            style={{ width: `${reminder.progressPercent}%` }}
-          />
-        </div>
+          <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#087e68]/10">
+            <div
+              className={`motolog-bar-fill h-full rounded-full transition-[width] duration-300 ${style.bar} ${
+                reminder.progressPercent === 100 ? "md:animate-none! md:transition-none md:rounded-none" : ""
+              }`}
+              style={{ width: `${reminder.progressPercent}%` }}
+            />
+          </div>
         )}
 
         {component.note && (
