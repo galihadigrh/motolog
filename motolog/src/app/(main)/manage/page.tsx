@@ -36,7 +36,7 @@ function ActionMenu({ label, onEdit, onDelete }: ActionMenuProps) {
       >
         <MoreHorizontal aria-hidden="true" className="h-5 w-5" />
       </summary>
-      <div className="absolute right-0 top-full z-20 mt-1.5 min-w-40 rounded-xl border-2 border-[#181914] bg-[#fffef7] p-1.5 shadow-[0_4px_0_#181914]">
+      <div className="absolute right-0 top-full z-50 mt-1.5 min-w-40 rounded-xl border-2 border-[#181914] bg-[#fffef7] p-1.5 shadow-[0_4px_0_#181914]">
         <button
           type="button"
           onClick={(event) => {
@@ -425,7 +425,7 @@ export default function ManagePage() {
       </div>
 
       {activeComponentVehicle && (
-        <div className="space-y-2">
+        <div id="component-form" className="scroll-mt-24 space-y-2">
           {vehicles.length > 1 && !editingComponent && (
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
               <span className="text-xs font-medium text-[#62645c]">
@@ -500,19 +500,19 @@ export default function ManagePage() {
                 className="motolog-card space-y-4 p-5 sm:p-6"
               >
                 {/* Header motor di dalam wrap */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#20211d]/15 pb-4">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 border-b border-[#20211d]/15 pb-4">
                   <button
                     type="button"
                     aria-expanded={isExpanded}
                     onClick={() => toggleVehicleBranch(veh.id)}
-                    className="flex items-center gap-2.5 text-left"
+                    className="row-start-1 flex min-w-0 items-start gap-2.5 text-left"
                   >
                     {isExpanded ? (
-                      <ChevronDown aria-hidden="true" className="h-4 w-4 text-[#087e68]" />
+                      <ChevronDown aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#087e68]" />
                     ) : (
-                      <ChevronRight aria-hidden="true" className="h-4 w-4 text-[#62645c]" />
+                      <ChevronRight aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#62645c]" />
                     )}
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-base font-bold text-[#181914]">
                           {veh.name}
@@ -532,26 +532,28 @@ export default function ManagePage() {
                     </div>
                   </button>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveComponentVehicleId(veh.id);
-                        setEditingComponent(null);
-                      }}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#f2bd16]/30 bg-[#f2bd16]/10 px-3 py-1.5 text-xs font-semibold text-[#087e68] transition hover:bg-[#f2bd16]/20"
-                    >
-                      <span>+ Komponen</span>
-                    </button>
-                    <ActionMenu
-                      label={`motor ${veh.name}`}
-                      onEdit={() => {
-                        setEditingVehicle(veh);
-                        window.scrollTo({ top: 140, behavior: "smooth" });
-                      }}
-                      onDelete={() => setDeleteVehicleTarget(veh)}
-                    />
-                  </div>
+                  <ActionMenu
+                    label={`motor ${veh.name}`}
+                    onEdit={() => {
+                      setEditingVehicle(veh);
+                      window.scrollTo({ top: 140, behavior: "smooth" });
+                    }}
+                    onDelete={() => setDeleteVehicleTarget(veh)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveComponentVehicleId(veh.id);
+                      setEditingComponent(null);
+                      document.getElementById("component-form")?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                      });
+                    }}
+                    className="col-start-1 row-start-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#f2bd16]/30 bg-[#f2bd16]/10 px-3 py-1.5 text-xs font-semibold text-[#087e68] transition hover:bg-[#f2bd16]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087e68] focus-visible:ring-offset-2"
+                  >
+                    <span>+ Komponen</span>
+                  </button>
                 </div>
 
                 {/* Branch komponen servis khusus motor ini */}
@@ -566,9 +568,9 @@ export default function ManagePage() {
                         {items.map((item) => (
                           <li
                             key={item.id}
-                            className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
+                            className="flex items-start gap-3 py-3 first:pt-1 last:pb-1"
                           >
-                            <div>
+                            <div className="min-w-0 flex-1">
                               <p className="text-sm font-semibold text-[#181914]">
                                 {item.name}
                               </p>
