@@ -1,17 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowRight, Wrench } from "lucide-react";
 import { LoginForm } from "@/features/auth/LoginForm";
 import { WelcomeSplash } from "@/components/ui/WelcomeSplash";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [showSplash, setShowSplash] = useState(false);
 
   if (showSplash) {
-    return <WelcomeSplash onFinish={() => router.push("/")} />;
+    return <WelcomeSplash onFinish={() => window.location.replace("/")} />;
   }
 
   return (

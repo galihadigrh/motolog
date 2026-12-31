@@ -63,6 +63,14 @@ export function LoginForm({
           return;
         }
 
+        const { data: sessionData, error: sessionError } =
+          await supabase.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+          setError("Login berhasil, tapi sesi belum tersimpan. Coba masuk lagi.");
+          return;
+        }
+
         onLoginSuccess();
         return;
       }
